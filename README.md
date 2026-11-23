@@ -5,7 +5,7 @@
 
 ---
 
-## 🌟 Overview
+## Overview
 
 The **Statistical Distributions Study App** is an interactive web application built with **React**, **Vite**, **TypeScript**, and **Recharts**. It is designed for undergraduate and graduate statistics students to explore data-generating processes visually and quantitatively.
 
@@ -18,7 +18,7 @@ Rather than presenting static formula sheets, the application emphasizes:
 
 ---
 
-## 📊 Covered Distributions (10 Total)
+## Covered Distributions (10 Total)
 
 The application provides complete implementations for all 10 required distributions:
 
@@ -38,7 +38,7 @@ The application provides complete implementations for all 10 required distributi
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
 ### 1. Explore Distributions Tab
 - **Interactive Parameter Sliders**: Real-time reactive updates to plots and theoretical summary metrics (Mean $E[X]$, Variance $\text{Var}(X)$, Standard Deviation $\sigma$, Support).
@@ -68,7 +68,7 @@ The application provides complete implementations for all 10 required distributi
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 - **Framework**: React 18
 - **Build Tool**: Vite 5
@@ -81,7 +81,7 @@ The application provides complete implementations for all 10 required distributi
 
 ---
 
-## 💻 Local Setup & Development
+## Local Setup & Development
 
 ### Prerequisites
 - Node.js (v18 or higher recommended; developed on Node v26)
@@ -117,7 +117,7 @@ Typechecks via `tsc` and creates an optimized static build in the `dist/` direct
 
 ---
 
-## ☁️ Deployment Instructions (Vercel)
+## Deployment Instructions (Vercel)
 
 This application is configured for zero-configuration deployment to **Vercel**:
 
@@ -138,17 +138,3 @@ This application is configured for zero-configuration deployment to **Vercel**:
 
 *Live App URL*: `https://<your-project-name>.vercel.app` *(add URL after Vercel deployment)*
 
----
-
-## 📋 Checkpoint Status (Nov 23, 2026)
-
-| Milestone Requirement | Status | Details |
-|-----------------------|--------|---------|
-| App loads successfully | **Working** | Vite dev & production build verified |
-| All 10 distributions included | **Working** | Full metadata, PMF/PDF, CDF, quantiles, and parameters |
-| Interactive Explore tab | **Working** | Real-time slider controls and dynamic graph rendering |
-| Probability shading | **Working** | Intervals, left-tail, right-tail, and quantiles shaded |
-| Reactive R code callout | **Working** | Base R snippets dynamically update with bounds and parameters |
-| Compare Curves tab | **Working** | Multi-curve overlays with curated pedagogical comparisons |
-| Scenario Flashcards | **Working** | 10 real-world scenarios with multiple choice, scoring, and R simulation |
-| Documentation & Setup | **Working** | Comprehensive README with setup, testing, and deployment guide |
