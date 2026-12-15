@@ -100,7 +100,7 @@ export const Flashcards: React.FC = () => {
                 {correctCount} / {answeredCardIds.length} correct
               </strong>
               {answeredCardIds.length > 0 && (
-                <span style={{ fontSize: '0.8rem', color: '#059669', marginLeft: '0.5rem', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.8rem', color: 'var(--accent-emerald)', marginLeft: '0.5rem', fontWeight: 600 }}>
                   ({Math.round((correctCount / answeredCardIds.length) * 100)}%)
                 </span>
               )}
@@ -161,7 +161,7 @@ export const Flashcards: React.FC = () => {
               background: 'transparent',
               border: 'none',
               cursor: 'pointer',
-              color: favorites[currentCard.id] ? '#e11d48' : '#94a3b8',
+              color: favorites[currentCard.id] ? 'var(--accent-rose)' : '#64748b',
               display: 'flex',
               alignItems: 'center',
               gap: '0.35rem',
@@ -169,7 +169,7 @@ export const Flashcards: React.FC = () => {
               fontWeight: 500,
             }}
           >
-            <Bookmark size={18} fill={favorites[currentCard.id] ? '#e11d48' : 'none'} />
+            <Bookmark size={18} fill={favorites[currentCard.id] ? 'var(--accent-rose)' : 'none'} />
             <span>{favorites[currentCard.id] ? 'Needs Review' : 'Mark for Review'}</span>
           </button>
         </div>
@@ -222,11 +222,11 @@ export const Flashcards: React.FC = () => {
             if (isAnswered) {
               if (isThisCorrect) {
                 buttonStyle.background = '#f0fdf4';
-                buttonStyle.borderColor = '#16a34a';
+                buttonStyle.borderColor = 'var(--accent-emerald)';
                 buttonStyle.color = '#166534';
               } else if (isChosen && !isThisCorrect) {
                 buttonStyle.background = '#fef2f2';
-                buttonStyle.borderColor = '#dc2626';
+                buttonStyle.borderColor = 'var(--accent-rose)';
                 buttonStyle.color = '#991b1b';
               } else {
                 buttonStyle.opacity = 0.55;
@@ -244,8 +244,8 @@ export const Flashcards: React.FC = () => {
                 disabled={isAnswered}
               >
                 <span>{opt.label}</span>
-                {isAnswered && isThisCorrect && <CheckCircle2 size={18} color="#16a34a" />}
-                {isAnswered && isChosen && !isThisCorrect && <XCircle size={18} color="#dc2626" />}
+                {isAnswered && isThisCorrect && <CheckCircle2 size={18} color="var(--accent-emerald)" />}
+                {isAnswered && isChosen && !isThisCorrect && <XCircle size={18} color="var(--accent-rose)" />}
               </button>
             );
           })}
@@ -266,14 +266,14 @@ export const Flashcards: React.FC = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
               {isCorrect ? (
                 <>
-                  <CheckCircle2 size={20} color="#16a34a" />
+                  <CheckCircle2 size={20} color="var(--accent-emerald)" />
                   <span style={{ fontSize: '1rem', fontWeight: 700, color: '#166534' }}>
                     Correct! This is a {currentCard.options.find((o) => o.id === currentCard.correctId)?.label}.
                   </span>
                 </>
               ) : (
                 <>
-                  <XCircle size={20} color="#dc2626" />
+                  <XCircle size={20} color="var(--accent-rose)" />
                   <span style={{ fontSize: '1rem', fontWeight: 700, color: '#991b1b' }}>
                     Incorrect. The target distribution is{' '}
                     {currentCard.options.find((o) => o.id === currentCard.correctId)?.label}.

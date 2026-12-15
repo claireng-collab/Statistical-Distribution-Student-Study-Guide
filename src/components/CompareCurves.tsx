@@ -31,7 +31,7 @@ const PRESETS: PresetComparison[] = [
       'While Poisson enforces Equidispersion (Var = Mean = 5), Negative Binomial has heavier tails and higher dispersion (Var = 11.25), capturing unobserved heterogeneity in real count data.',
     curves: [
       { id: 'poisson', label: 'Poisson (λ = 5, Var = 5)', color: '#2563eb', params: { lambda: 5 } },
-      { id: 'negative_binomial', label: 'NegBinom (r = 4, p = 0.444, Var = 11.25)', color: '#e11d48', params: { r: 4, p: 0.444 } },
+      { id: 'negative_binomial', label: 'NegBinom (r = 4, p = 0.444, Var = 11.25)', color: '#be123c', params: { r: 4, p: 0.444 } },
     ],
   },
   {
@@ -43,7 +43,7 @@ const PRESETS: PresetComparison[] = [
       'Exponential waiting times peak at zero with immediate high probability mass, whereas Gamma(α = 3) requires waiting for 3 consecutive arrivals, resulting in a unimodal bell-like rightward hump.',
     curves: [
       { id: 'exponential', label: 'Exponential (rate = 1, wait for 1 event)', color: '#2563eb', params: { rate: 1 } },
-      { id: 'gamma', label: 'Gamma (shape = 3, rate = 1, wait for 3 events)', color: '#059669', params: { shape: 3, rate: 1 } },
+      { id: 'gamma', label: 'Gamma (shape = 3, rate = 1, wait for 3 events)', color: '#047857', params: { shape: 3, rate: 1 } },
     ],
   },
   {
@@ -55,8 +55,8 @@ const PRESETS: PresetComparison[] = [
       'Larger standard deviation σ flattens the curve and fattens the tails, but the total area under each curve remains strictly equal to 1.0.',
     curves: [
       { id: 'normal', label: 'Standard Normal (μ = 0, σ = 1)', color: '#2563eb', params: { mean: 0, sd: 1 } },
-      { id: 'normal', label: 'High Variance (μ = 0, σ = 2)', color: '#e11d48', params: { mean: 0, sd: 2 } },
-      { id: 'normal', label: 'Tight Spread (μ = 0, σ = 0.5)', color: '#059669', params: { mean: 0, sd: 0.5 } },
+      { id: 'normal', label: 'High Variance (μ = 0, σ = 2)', color: '#be123c', params: { mean: 0, sd: 2 } },
+      { id: 'normal', label: 'Tight Spread (μ = 0, σ = 0.5)', color: '#047857', params: { mean: 0, sd: 0.5 } },
     ],
   },
   {
@@ -67,8 +67,8 @@ const PRESETS: PresetComparison[] = [
     teachingPoint:
       'When the number of trials n is moderately large and event probability p is small, the Binomial distribution converges closely to the Poisson distribution with parameter λ = n·p.',
     curves: [
-      { id: 'binomial', label: 'Binomial (n = 30, p = 0.10)', color: '#7c3aed', params: { n: 30, p: 0.1 } },
-      { id: 'poisson', label: 'Poisson Approximation (λ = 3)', color: '#d97706', params: { lambda: 3 } },
+      { id: 'binomial', label: 'Binomial (n = 30, p = 0.10)', color: '#6d28d9', params: { n: 30, p: 0.1 } },
+      { id: 'poisson', label: 'Poisson Approximation (λ = 3)', color: '#b45309', params: { lambda: 3 } },
     ],
   },
 ];

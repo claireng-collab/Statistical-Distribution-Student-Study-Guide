@@ -1,5 +1,5 @@
 import { DistributionId, ParamValues, computePdf, computeCdf, getDomainBounds } from './distributions';
-import { DistributionType, PlotDataPoint } from '../types/distribution';
+import { CalcMode, DistributionType, PlotDataPoint } from '../types/distribution';
 
 export interface GeneratePlotOptions {
   id: DistributionId;
@@ -7,7 +7,7 @@ export interface GeneratePlotOptions {
   params: ParamValues;
   lowerBound: number;
   upperBound: number;
-  highlightInterval?: boolean;
+  calcMode: CalcMode;
   plotType?: 'pmfPdf' | 'cdf';
   customDomain?: { min: number; max: number };
 }
@@ -22,20 +22,23 @@ export function generatePlotData(options: GeneratePlotOptions): PlotDataPoint[] 
     params,
     lowerBound,
     upperBound,
-    highlightInterval = true,
+    calcMode,
     plotType = 'pmfPdf',
     customDomain,
   } = options;
+  const highlightInterval = calcMode !== 'quantile';
 
   const domain = customDomain || getDomainBounds(id, params);
+  const shadingLowerBound = calcMode === 'leftTail' ? domain.min : lowerBound;
+  const shadingUpperBound = calcMode === 'rightTail' ? domain.max : upperBound;
 
   if (type === 'discrete') {
     const minK = Math.max(0, Math.floor(domain.min));
     const maxK = Math.ceil(domain.max);
     const points: PlotDataPoint[] = [];
 
-    const effectiveLower = Math.ceil(lowerBound);
-    const effectiveUpper = Math.floor(upperBound);
+    const effectiveLower = Math.ceil(shadingLowerBound);
+    const effectiveUpper = Math.floor(shadingUpperBound);
 
     for (let k = minK; k <= maxK; k++) {
       const y = plotType === 'cdf'
@@ -66,7 +69,7 @@ export function generatePlotData(options: GeneratePlotOptions): PlotDataPoint[] 
         ? computeCdf(id, x, params)
         : computePdf(id, x, params);
 
-      const inRange = highlightInterval && x >= lowerBound && x <= upperBound;
+      const inRange = highlightInterval && x >= shadingLowerBound && x <= shadingUpperBound;
 
       points.push({
         x: Number(x.toFixed(4)),

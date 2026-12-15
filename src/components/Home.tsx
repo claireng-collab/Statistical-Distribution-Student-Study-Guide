@@ -35,29 +35,18 @@ const sections: {
 export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
   return (
     <div className="home-grid">
-      <div className="home-explanations">
-        <section className="card home-explanation" aria-labelledby="probability-distribution-title">
-          <h2 id="probability-distribution-title">What is a probability distribution?</h2>
-          <p>
-            A probability distribution describes the possible values of a random variable and how
-            likely those values are. It helps us understand what outcomes are typical, how much
-            values can vary, and how likely different results are.
-          </p>
-        </section>
-
-        <section className="card home-explanation" aria-labelledby="distribution-types-title">
-          <h2 id="distribution-types-title">
-            What is the difference between discrete and continuous probability distributions?
-          </h2>
-          <p>
-            Discrete distributions describe countable outcomes, such as the number of patients who
-            respond to a treatment. Continuous distributions describe measurements that can take
-            any value in a range, such as a patient&apos;s waiting time. For discrete outcomes we
-            can find the probability of an exact value; for continuous outcomes, probabilities
-            describe ranges of values.
-          </p>
-        </section>
-      </div>
+      <section className="card home-explanation" aria-labelledby="probability-distribution-title">
+        <h2 id="probability-distribution-title">What is a probability distribution?</h2>
+        <p>
+          A probability distribution describes the possible values of a random variable and how
+          likely they are. It helps us understand what outcomes to expect and how likely different
+          results are. <strong className="home-accent-discrete">Discrete distributions</strong>{' '}
+          describe countable outcomes, such as patient counts, while{' '}
+          <strong className="home-accent-continuous">continuous distributions</strong> describe
+          measurements, such as waiting times; for continuous outcomes, probabilities refer to
+          ranges rather than exact values.
+        </p>
+      </section>
 
       <section className="home-section-links" aria-label="Study sections">
         {sections.map(({ id, title, description, Icon }) => (

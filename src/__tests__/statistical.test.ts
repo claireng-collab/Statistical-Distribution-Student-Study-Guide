@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { renderToString } from 'katex';
 import {
   computePdf,
   computeCdf,
@@ -7,6 +8,7 @@ import {
   DistributionId,
 } from '../lib/distributions';
 import { calculateProbability } from '../lib/probability';
+import { generatePlotData } from '../lib/plotting';
 import { validateParams } from '../lib/validation';
 import { DISTRIBUTION_CATALOG } from '../data/distributionCatalog';
 
@@ -24,6 +26,57 @@ const ALL_DISTRIBUTIONS: DistributionId[] = [
 ];
 
 describe('Statistical Engine - 10 Distributions Coverage', () => {
+  it('shades the full lower tail in left-tail mode', () => {
+    const data = generatePlotData({
+      id: 'poisson',
+      type: 'discrete',
+      params: { lambda: 4 },
+      lowerBound: 3,
+      upperBound: 6,
+      calcMode: 'leftTail',
+      customDomain: { min: 0, max: 10 },
+    });
+
+    expect(data.filter((point) => point.inRange).map((point) => point.x)).toEqual([
+      0, 1, 2, 3, 4, 5, 6,
+    ]);
+  });
+
+  it('shades the full upper tail in right-tail mode', () => {
+    const data = generatePlotData({
+      id: 'poisson',
+      type: 'discrete',
+      params: { lambda: 4 },
+      lowerBound: 3,
+      upperBound: 6,
+      calcMode: 'rightTail',
+      customDomain: { min: 0, max: 10 },
+    });
+
+    expect(data.filter((point) => point.inRange).map((point) => point.x)).toEqual([
+      3, 4, 5, 6, 7, 8, 9, 10,
+    ]);
+  });
+
+  it('provides CDF values for shading only within the selected continuous interval', () => {
+    const data = generatePlotData({
+      id: 'normal',
+      type: 'continuous',
+      params: { mean: 0, sd: 1 },
+      lowerBound: -0.5,
+      upperBound: 0.5,
+      calcMode: 'interval',
+      plotType: 'cdf',
+      customDomain: { min: -2, max: 2 },
+    });
+    const selected = data.filter((point) => point.inRange);
+    const unselected = data.filter((point) => !point.inRange);
+
+    expect(selected.length).toBeGreaterThan(0);
+    expect(selected.every((point) => point.shadedY === point.y)).toBe(true);
+    expect(unselected.every((point) => point.shadedY === 0)).toBe(true);
+  });
+
   it('has complete metadata for all 10 required distributions in catalog', () => {
     expect(Object.keys(DISTRIBUTION_CATALOG)).toHaveLength(10);
     ALL_DISTRIBUTIONS.forEach((id) => {
@@ -35,6 +88,15 @@ describe('Statistical Engine - 10 Distributions Coverage', () => {
       expect(meta.rFunctions.density).toBeTruthy();
       expect(meta.rFunctions.probability).toBeTruthy();
       expect(meta.rFunctions.quantile).toBeTruthy();
+    });
+  });
+
+  it('renders each distribution and moment formula as mathematical notation', () => {
+    ALL_DISTRIBUTIONS.forEach((id) => {
+      const meta = DISTRIBUTION_CATALOG[id];
+      [meta.pmfPdfFormula, meta.meanFormula, meta.varianceFormula].forEach((formula) => {
+        expect(renderToString(formula, { displayMode: true, throwOnError: true })).toContain('katex');
+      });
     });
   });
 

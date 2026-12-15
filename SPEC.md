@@ -70,12 +70,11 @@ The app must highlight the following distributions:
 
 Each distribution should have:
 - a short definition/explanation
-- common use cases
 - parameter description
 - formula summary
 - plot(s) showing distribution behavior
 - summary statistics (mean, variance, support, parameter names)
-- one or more example scenarios
+- one general real-world scenario
 
 ## App Structure and Navigation
 The app should have four destinations:
@@ -87,10 +86,10 @@ The app should have four destinations:
 
 The app opens to Home. A hamburger button should open a dropdown navigation menu available from every destination, with links to Home and all three learning sections. Students should be able to return Home or move directly to any section from anywhere in the app.
 
+The header subtitle should read “BIOSTAT 615 · Statistical Programming.” The footer should show “BIOSTAT 615 Final Project” without the “Interactive Web Application (Track A)” label.
+
 ### Home
-Use a two-column layout on larger screens. The left side contains two large educational blocks:
-- “What is a probability distribution?” — a brief, beginner-friendly plain-language explanation.
-- “What is the difference between discrete and continuous probability distributions?” — a plain-language comparison.
+Use a two-column layout on larger screens. The left side contains one large educational block headed “What is a probability distribution?” Give a brief, beginner-friendly explanation of what a distribution communicates to a student, then include one sentence distinguishing discrete outcomes from continuous measurements.
 
 The right side contains three large, icon-bearing buttons linking to Explore Distributions, Compare Distributions, and Concept Flashcards. The layout should adapt to smaller screens without losing the content or navigation.
 
@@ -101,10 +100,15 @@ This should be the main learning surface.
 
 Page flow and layout:
 - The first task is selecting a distribution.
+- List discrete distributions before continuous distributions, with Bernoulli first, and show the distribution type only once.
 - Directly below the selector, show the selected distribution’s concept overview and application.
+- Render the distribution’s probability function, expected-value formula, and variance formula as formatted mathematical notation in the concept overview.
+- Show the formulas on the left side of the overview and a short description plus one general real-world scenario on the right. Do not show a common-use-cases list. Keep the existing discrete descriptions and use beginner-friendly descriptions for continuous distributions.
 - Below that, show parameter sliders on the left and the distribution chart on the right on larger screens. Stack the controls and chart on smaller screens.
 - Place the reactive R code callout below the chart and the summary statistics after the code callout.
 - Keep the existing PDF/PMF and CDF view toggle in this section.
+- Show a short explanation beneath the view toggle that updates for the selected view and distinguishes discrete PMF/CMF bars from continuous PDF/CDF curves.
+- Label the cumulative view CMF for discrete distributions and CDF for continuous distributions. Show continuous CDFs as lines with the selected range filled beneath the curve.
 - Mark the theoretical mean on PDF/PMF plots with a labeled vertical reference line, including when a discrete distribution’s mean falls between integer outcomes. Do not show the mean marker on the CDF view.
 - Parameter controls should update the plot dynamically. Keep the interface interactive but not overwhelming.
 - Include dynamic probability shading: users can set a probability range by adjusting bounds, and the selected region is shaded while the calculated probability is displayed.
@@ -112,6 +116,7 @@ Page flow and layout:
 Required probability features:
 - support both left-tail probability commands and interval probability calculations
 - allow the user to specify a lower bound and/or upper bound for a region of interest
+- keep plot shading in sync with the selected mode: shade between both bounds for intervals, from the plot minimum to the upper bound for left tails, and from the lower bound to the plot maximum for right tails
 - display the shaded region explicitly on the plot
 - show the numeric probability value in plain language, such as: "P(a <= X <= b) = 0.372"
 - show the corresponding quantile if the user chooses a cumulative probability threshold
@@ -129,8 +134,10 @@ Example pattern for the code callout:
 - the callout should clearly explain what each piece of the code is doing in one or two sentences
 
 Recommended layout:
-- left panel: distribution selector and parameter controls
-- main panel: explanation, plots, probability shading, probability code callout, summary metrics, example
+- top: distribution selector
+- directly below: concept overview and application
+- main workspace: parameter/probability controls on the left; plot on the right, with the R code directly beneath it
+- summary statistics below the plot and R code
 
 For each distribution, the agent should define reusable logic for:
 - parameter validation
@@ -219,6 +226,8 @@ Design preferences:
 - scenario flashcards that feel contextual and applied, not abstract
 - hamburger dropdown navigation should be available on Home and all learning sections
 - use responsive layouts for Home, comparison sections, controls, and charts
+- use the existing blue/purple foundation with consistent, higher-contrast semantic accents to draw attention to important concepts, values, controls, and chart elements
+- keep body text readable against its background; color should reinforce meaning and should not be the only way information is conveyed
 
 The app should support a simple but polished learning flow:
 1. Start on Home and choose one of the three learning sections, or navigate with the hamburger menu.
@@ -361,7 +370,8 @@ Deployment risk:
 The implementation is successful if:
 - the app contains all 10 target distributions
 - the app opens to Home and provides navigation from every section to Home and the three learning sections
-- Home contains the two requested plain-language explanations and three icon-bearing section buttons
+- Home contains one plain-language probability-distribution explanation, a sentence distinguishing discrete and continuous distributions, and three icon-bearing section buttons
+- semantic accent colors are used consistently to emphasize important information across all sections while maintaining readable text contrast
 - each distribution includes an explanatory panel and interactive parameter controls
 - each Explore panel supports dynamic probability shading across a user-selected range
 - each Explore panel includes a React-generated R code callout that matches the slider values and selected calculation

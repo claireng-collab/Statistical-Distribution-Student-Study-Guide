@@ -4,6 +4,7 @@ import {
   ComposedChart,
   Area,
   Bar,
+  Line,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -19,6 +20,7 @@ interface DistributionPlotProps {
   plotType: 'pmfPdf' | 'cdf';
   calcMode: CalcMode;
   quantileValue?: number;
+  meanValue?: number;
   lowerBound: number;
   upperBound: number;
 }
@@ -29,6 +31,7 @@ export const DistributionPlot: React.FC<DistributionPlotProps> = ({
   plotType,
   calcMode,
   quantileValue,
+  meanValue,
   lowerBound,
   upperBound,
 }) => {
@@ -36,7 +39,9 @@ export const DistributionPlot: React.FC<DistributionPlotProps> = ({
     return <div style={{ padding: '2rem', textAlign: 'center' }}>No plot data available</div>;
   }
 
-  const yLabel = plotType === 'cdf' ? 'Cumulative F(x)' : type === 'discrete' ? 'PMF: P(X = x)' : 'PDF: f(x)';
+  const yLabel = plotType === 'cdf'
+    ? type === 'discrete' ? 'CMF: P(X ≤ x)' : 'CDF: F(x)'
+    : type === 'discrete' ? 'PMF: P(X = x)' : 'PDF: f(x)';
 
   return (
     <div style={{ width: '100%', height: 350, position: 'relative' }}>
@@ -125,12 +130,12 @@ export const DistributionPlot: React.FC<DistributionPlotProps> = ({
           {calcMode === 'quantile' && quantileValue !== undefined && (
             <ReferenceLine
               x={quantileValue}
-              stroke="#e11d48"
+              stroke="var(--accent-rose)"
               strokeWidth={2}
               strokeDasharray="4 4"
               label={{
                 value: `Quantile: x ≈ ${Number(quantileValue.toFixed(2))}`,
-                fill: '#e11d48',
+                fill: 'var(--accent-rose)',
                 fontSize: 12,
                 position: 'top',
               }}
@@ -138,18 +143,36 @@ export const DistributionPlot: React.FC<DistributionPlotProps> = ({
           )}
 
           {type === 'continuous' ? (
-            <>
-              {/* Full base density curve */}
-              <Area
-                type="monotone"
-                dataKey="y"
-                stroke="#2563eb"
-                strokeWidth={2.5}
-                fill="url(#curveGradient)"
-                isAnimationActive={false}
-              />
-              {/* Dynamic probability shaded area */}
-              {plotType === 'pmfPdf' && (
+            plotType === 'cdf' ? (
+              <>
+                {calcMode !== 'quantile' && (
+                  <Area
+                    type="monotone"
+                    dataKey="shadedY"
+                    stroke="none"
+                    fill="url(#shadedIntervalGradient)"
+                    isAnimationActive={false}
+                  />
+                )}
+                <Line
+                  type="monotone"
+                  dataKey="y"
+                  stroke="#2563eb"
+                  strokeWidth={2.5}
+                  dot={false}
+                  isAnimationActive={false}
+                />
+              </>
+            ) : (
+              <>
+                <Area
+                  type="monotone"
+                  dataKey="y"
+                  stroke="#2563eb"
+                  strokeWidth={2.5}
+                  fill="url(#curveGradient)"
+                  isAnimationActive={false}
+                />
                 <Area
                   type="monotone"
                   dataKey="shadedY"
@@ -158,8 +181,8 @@ export const DistributionPlot: React.FC<DistributionPlotProps> = ({
                   fill="url(#shadedIntervalGradient)"
                   isAnimationActive={false}
                 />
-              )}
-            </>
+              </>
+            )
           ) : (
             /* Discrete distribution bar representation */
             <Bar
@@ -175,6 +198,23 @@ export const DistributionPlot: React.FC<DistributionPlotProps> = ({
                 />
               ))}
             </Bar>
+          )}
+
+          {plotType === 'pmfPdf' && meanValue !== undefined && (
+            <ReferenceLine
+              x={meanValue}
+              stroke="var(--accent-amber)"
+              strokeWidth={2}
+              strokeDasharray="5 4"
+              label={{
+                value: `Mean E[X] = ${meanValue.toFixed(2)}`,
+                fill: 'var(--accent-amber)',
+                fontSize: 12,
+                fontWeight: 700,
+                position: 'insideTop',
+                offset: 8,
+              }}
+            />
           )}
 
           {/* Reference lines for interval bounds */}

@@ -22,7 +22,7 @@ export const App: React.FC = () => {
       <footer className="app-footer">
         <div className="footer-content">
           <div>
-            <strong>BIOSTAT 615 Final Project</strong> — Interactive Web Application (Track A)
+            <strong>BIOSTAT 615 Final Project</strong>
           </div>
           <div>
             Built with React, Vite, TypeScript & Recharts · Deployed to Vercel

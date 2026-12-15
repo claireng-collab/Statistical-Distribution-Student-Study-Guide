@@ -15,11 +15,9 @@ export interface ParameterDef {
 export interface DistributionMeta {
   id: string;
   name: string;
-  family: string;
   type: DistributionType;
   support: string;
   description: string;
-  useCases: string[];
   realWorldScenario: string;
   parameters: ParameterDef[];
   pmfPdfFormula: string;

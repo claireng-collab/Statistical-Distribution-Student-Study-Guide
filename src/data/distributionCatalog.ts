@@ -5,19 +5,12 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
   bernoulli: {
     id: 'bernoulli',
     name: 'Bernoulli Distribution',
-    family: 'Discrete Distributions',
     type: 'discrete',
     support: 'k ∈ {0, 1}',
     description:
       'Models a single trial with exactly two possible outcomes: success (1) with probability p, or failure (0) with probability 1 - p. It forms the foundational building block for the Binomial, Geometric, and Negative Binomial distributions.',
-    useCases: [
-      'Coin flip (heads vs tails)',
-      'Clinical trial: patient responds to treatment vs does not respond',
-      'Quality control: single manufactured part is defective or functional',
-      'Voter choice between two candidates',
-    ],
     realWorldScenario:
-      'A medical screening test for a rare disease has an accuracy probability p = 0.95. For any randomly chosen individual, the test either identifies the condition correctly (1) or fails to (0).',
+      'A survey records whether one person supports a proposal. The response is coded as 1 for yes or 0 for no.',
     parameters: [
       {
         id: 'p',
@@ -30,10 +23,10 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
         default: 0.6,
       },
     ],
-    pmfPdfFormula: 'P(X = k) = p^k (1 - p)^(1 - k),   for k ∈ {0, 1}',
+    pmfPdfFormula: 'P(X = k) = p^k (1 - p)^{1 - k}, \\quad k \\in \\{0, 1\\}',
     cdfFormula: 'F(k) = 0 for k < 0,  1 - p for 0 ≤ k < 1,  1 for k ≥ 1',
-    meanFormula: 'E[X] = p',
-    varianceFormula: 'Var(X) = p(1 - p)',
+    meanFormula: '\\mathbb{E}[X] = p',
+    varianceFormula: '\\operatorname{Var}(X) = p(1 - p)',
     rFunctions: {
       density: 'dbinom(x, size = 1, prob = p)',
       probability: 'pbinom(q, size = 1, prob = p)',
@@ -46,19 +39,12 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
   binomial: {
     id: 'binomial',
     name: 'Binomial Distribution',
-    family: 'Discrete Distributions',
     type: 'discrete',
     support: 'k ∈ {0, 1, 2, ..., n}',
     description:
       'Models the total number of successes in n independent and identically distributed (i.i.d.) Bernoulli trials, each having a constant success probability p.',
-    useCases: [
-      'Number of patients cured out of n patients receiving therapy',
-      'Number of defective items in a batch sample of size n',
-      'Number of voters who support a referendum in a telephone poll of n people',
-      'Number of correct answers on a multiple-choice exam by pure guessing',
-    ],
     realWorldScenario:
-      'A clinical researcher administers a new drug to n = 20 patients. If each patient has an independent 70% probability of showing remission (p = 0.70), how many patients achieve remission?',
+      'A quality team checks a fixed group of items, where each item independently passes or fails inspection. The outcome is the number that pass.',
     parameters: [
       {
         id: 'n',
@@ -82,10 +68,10 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
         default: 0.5,
       },
     ],
-    pmfPdfFormula: 'P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k},   for k ∈ {0, 1, ..., n}',
+    pmfPdfFormula: 'P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}, \\quad k \\in \\{0, 1, \\ldots, n\\}',
     cdfFormula: 'F(k) = \\sum_{i=0}^k \\binom{n}{i} p^i (1 - p)^{n - i}',
-    meanFormula: 'E[X] = n · p',
-    varianceFormula: 'Var(X) = n · p · (1 - p)',
+    meanFormula: '\\mathbb{E}[X] = np',
+    varianceFormula: '\\operatorname{Var}(X) = np(1 - p)',
     rFunctions: {
       density: 'dbinom(x, size = n, prob = p)',
       probability: 'pbinom(q, size = n, prob = p)',
@@ -98,19 +84,12 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
   poisson: {
     id: 'poisson',
     name: 'Poisson Distribution',
-    family: 'Discrete Distributions',
     type: 'discrete',
     support: 'k ∈ {0, 1, 2, ...}',
     description:
       'Models the count of events occurring independently at a constant average rate λ in a fixed interval of time or space. It is also the limiting case of the Binomial distribution when n is large and p is small with λ = np.',
-    useCases: [
-      'Number of ER hospital admissions per hour',
-      'Number of genomic mutations along a chromosomal segment',
-      'Number of website visits per minute',
-      'Number of radioactive decays detected by a Geiger counter per second',
-    ],
     realWorldScenario:
-      'A hospital emergency department receives an average of λ = 4 trauma cases per hour on Friday nights. The hospital needs to evaluate the likelihood of experiencing an surge (e.g., ≥ 8 cases in an hour).',
+      'A help desk counts how many support requests arrive during a fixed time period.',
     parameters: [
       {
         id: 'lambda',
@@ -123,10 +102,10 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
         default: 4,
       },
     ],
-    pmfPdfFormula: 'P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!},   for k ∈ {0, 1, 2, ...}',
+    pmfPdfFormula: 'P(X = k) = \\frac{\\lambda^k e^{-\\lambda}}{k!}, \\quad k \\in \\{0, 1, 2, \\ldots\\}',
     cdfFormula: 'F(k) = e^{-\\lambda} \\sum_{i=0}^k \\frac{\\lambda^i}{i!}',
-    meanFormula: 'E[X] = λ',
-    varianceFormula: 'Var(X) = λ  (equidispersion property: mean = variance)',
+    meanFormula: '\\mathbb{E}[X] = \\lambda',
+    varianceFormula: '\\operatorname{Var}(X) = \\lambda',
     rFunctions: {
       density: 'dpois(x, lambda)',
       probability: 'ppois(q, lambda)',
@@ -139,19 +118,12 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
   negative_binomial: {
     id: 'negative_binomial',
     name: 'Negative Binomial Distribution',
-    family: 'Discrete Distributions',
     type: 'discrete',
     support: 'k ∈ {0, 1, 2, ...}',
     description:
       'Models the number of failures k before observing a predetermined number r of successes in repeated independent Bernoulli trials with success probability p. It is widely used for overdispersed count data where variance exceeds the mean.',
-    useCases: [
-      'Number of unsuccessful sales calls before closing r = 5 sales',
-      'RNA-seq gene expression count data exhibiting biological overdispersion',
-      'Number of vehicle inspections conducted before finding r defective vehicles',
-      'Customer churn / repeat purchases over time',
-    ],
     realWorldScenario:
-      'A biotech lab screens genetic compounds to find r = 5 viable drug candidates. If each compound tested has an independent success probability p = 0.25, how many non-viable compounds will they screen before reaching their goal?',
+      'A testing team checks items independently until a target number pass. The outcome is the number of items that fail before the target is reached.',
     parameters: [
       {
         id: 'r',
@@ -175,10 +147,10 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
         default: 0.4,
       },
     ],
-    pmfPdfFormula: 'P(X = k) = \\binom{k + r - 1}{k} p^r (1 - p)^k,   for k ∈ {0, 1, 2, ...}',
+    pmfPdfFormula: 'P(X = k) = \\binom{k + r - 1}{k} p^r (1 - p)^k, \\quad k \\in \\{0, 1, 2, \\ldots\\}',
     cdfFormula: 'F(k) = I_p(r, k + 1)  (Regularized incomplete beta function)',
-    meanFormula: 'E[X] = \\frac{r(1 - p)}{p}',
-    varianceFormula: 'Var(X) = \\frac{r(1 - p)}{p^2}  (Var > Mean for p < 1, capturing overdispersion)',
+    meanFormula: '\\mathbb{E}[X] = \\frac{r(1 - p)}{p}',
+    varianceFormula: '\\operatorname{Var}(X) = \\frac{r(1 - p)}{p^2}',
     rFunctions: {
       density: 'dnbinom(x, size = r, prob = p)',
       probability: 'pnbinom(q, size = r, prob = p)',
@@ -191,19 +163,12 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
   geometric: {
     id: 'geometric',
     name: 'Geometric Distribution',
-    family: 'Discrete Distributions',
     type: 'discrete',
     support: 'k ∈ {0, 1, 2, ...}',
     description:
       'Models the number of failures k encountered before the first success occurs in a sequence of independent Bernoulli trials with success probability p. (A special case of Negative Binomial with r = 1). It possesses the discrete memoryless property.',
-    useCases: [
-      'Number of failed job interviews before receiving the first job offer',
-      'Number of non-defective components tested before detecting the first defective item',
-      'Number of lottery tickets purchased before winning a prize',
-      'Attempts needed to establish a wireless communication handshake',
-    ],
     realWorldScenario:
-      'A software engineer is debugging an intermittent concurrency bug that reproduces with probability p = 0.20 on any given test run. How many clean runs will pass before the bug first manifests?',
+      'A technician tests items independently until finding the first faulty one. The outcome is the number of working items tested first.',
     parameters: [
       {
         id: 'p',
@@ -216,10 +181,10 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
         default: 0.3,
       },
     ],
-    pmfPdfFormula: 'P(X = k) = (1 - p)^k p,   for k ∈ {0, 1, 2, ...}',
+    pmfPdfFormula: 'P(X = k) = (1 - p)^k p, \\quad k \\in \\{0, 1, 2, \\ldots\\}',
     cdfFormula: 'F(k) = 1 - (1 - p)^{k + 1},   for k ∈ {0, 1, 2, ...}',
-    meanFormula: 'E[X] = \\frac{1 - p}{p}  (failures before success)',
-    varianceFormula: 'Var(X) = \\frac{1 - p}{p^2}',
+    meanFormula: '\\mathbb{E}[X] = \\frac{1 - p}{p}',
+    varianceFormula: '\\operatorname{Var}(X) = \\frac{1 - p}{p^2}',
     rFunctions: {
       density: 'dgeom(x, prob = p)',
       probability: 'pgeom(q, prob = p)',
@@ -232,19 +197,12 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
   normal: {
     id: 'normal',
     name: 'Normal (Gaussian) Distribution',
-    family: 'Continuous Distributions',
     type: 'continuous',
     support: 'x ∈ (-∞, +∞)',
     description:
-      'The quintessential symmetric bell-shaped distribution. By the Central Limit Theorem, the sum or average of a large number of independent random variables tends toward a normal distribution, making it fundamental across all of statistics.',
-    useCases: [
-      'Measurement errors in laboratory and astronomical instruments',
-      'Biological phenotypes such as adult human heights or blood pressure',
-      'Standardized test scores (e.g., SAT, GRE, IQ)',
-      'Residuals in ordinary least squares (OLS) linear regression models',
-    ],
+      'A bell-shaped distribution for values that vary around an average. Most values are near the mean, while values farther away are less common.',
     realWorldScenario:
-      'Systolic blood pressure in a healthy adult population follows a normal distribution with mean μ = 120 mmHg and standard deviation σ = 15 mmHg. Clinicians want to determine the percentage of adults who have pre-hypertension (120 to 139 mmHg).',
+      'Adult heights in a large population tend to cluster around an average, with very short and very tall heights less common.',
     parameters: [
       {
         id: 'mean',
@@ -267,10 +225,10 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
         default: 1,
       },
     ],
-    pmfPdfFormula: 'f(x) = \\frac{1}{\\sigma \\sqrt{2\\pi}} e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}},   x ∈ \\mathbb{R}',
+    pmfPdfFormula: 'f(x) = \\frac{1}{\\sigma \\sqrt{2\\pi}} e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}}, \\quad x \\in \\mathbb{R}',
     cdfFormula: 'F(x) = \\Phi\\left(\\frac{x - \\mu}{\\sigma}\\right) = \\frac{1}{2} \\left[1 + \\text{erf}\\left(\\frac{x - \\mu}{\\sigma\\sqrt{2}}\\right)\\right]',
-    meanFormula: 'E[X] = μ',
-    varianceFormula: 'Var(X) = σ²',
+    meanFormula: '\\mathbb{E}[X] = \\mu',
+    varianceFormula: '\\operatorname{Var}(X) = \\sigma^2',
     rFunctions: {
       density: 'dnorm(x, mean, sd)',
       probability: 'pnorm(q, mean, sd)',
@@ -283,19 +241,12 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
   exponential: {
     id: 'exponential',
     name: 'Exponential Distribution',
-    family: 'Continuous Distributions',
     type: 'continuous',
     support: 'x ∈ [0, +∞)',
     description:
-      'Models the continuous waiting time until the first occurrence of a Poisson point process event with constant hazard/rate λ. It is the only continuous distribution with the memoryless property: P(X > s + t | X > s) = P(X > t).',
-    useCases: [
-      'Time until radioactive particle emission',
-      'Lifespan or time-to-failure of electronic hardware components',
-      'Time elapsed between customer telephone arrivals at a service desk',
-      'Duration of emergency room doctor-patient consultations',
-    ],
+      'Models how long you wait until the next event when events happen at a steady average rate. Longer waits are possible but less common.',
     realWorldScenario:
-      'A server network switch experiences hardware failures at an average rate of λ = 0.5 failures per year (mean lifetime = 2 years). System engineers calculate the probability that the switch operates without failure for at least 3 years.',
+      'A support team measures the time between incoming requests when requests arrive at a steady average rate.',
     parameters: [
       {
         id: 'rate',
@@ -308,10 +259,10 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
         default: 1,
       },
     ],
-    pmfPdfFormula: 'f(x) = \\lambda e^{-\\lambda x},   x ≥ 0',
+    pmfPdfFormula: 'f(x) = \\lambda e^{-\\lambda x}, \\quad x \\geq 0',
     cdfFormula: 'F(x) = 1 - e^{-\\lambda x},   x ≥ 0',
-    meanFormula: 'E[X] = \\frac{1}{\\lambda}',
-    varianceFormula: 'Var(X) = \\frac{1}{\\lambda^2}  (standard deviation equals the mean: σ = 1/λ)',
+    meanFormula: '\\mathbb{E}[X] = \\frac{1}{\\lambda}',
+    varianceFormula: '\\operatorname{Var}(X) = \\frac{1}{\\lambda^2}',
     rFunctions: {
       density: 'dexp(x, rate = lambda)',
       probability: 'pexp(q, rate = lambda)',
@@ -324,19 +275,12 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
   uniform_continuous: {
     id: 'uniform_continuous',
     name: 'Uniform Distribution (Continuous)',
-    family: 'Continuous Distributions',
     type: 'continuous',
     support: 'x ∈ [a, b]',
     description:
-      'A continuous distribution where all intervals of equal length within the support [a, b] are equally likely. It represents the principle of maximum entropy / complete ignorance about where a value lies within known finite bounds.',
-    useCases: [
-      'Rounding errors when measurement data is recorded to the nearest integer',
-      'Inverse transform sampling: generating arbitrary distributions from U(0, 1)',
-      'Wait time for a scheduled bus arriving exactly every 15 minutes when you arrive at a random moment',
-      'Uninformative Bayesian prior distribution over a bounded parameter range',
-    ],
+      'Models a measurement between a known minimum and maximum when every value in that range is equally likely.',
     realWorldScenario:
-      'A commuter arrives at a subway platform at a completely random moment. Trains depart every 10 minutes (support [0, 10] minutes). What is the probability that the commuter waits between 2 and 6 minutes?',
+      'A rider arrives at a bus stop at a random time between scheduled buses. Their wait could be any time in that interval, with all wait times equally likely.',
     parameters: [
       {
         id: 'a',
@@ -359,10 +303,10 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
         default: 10,
       },
     ],
-    pmfPdfFormula: 'f(x) = \\frac{1}{b - a},   a ≤ x ≤ b',
+    pmfPdfFormula: 'f(x) = \\frac{1}{b - a}, \\quad a \\leq x \\leq b',
     cdfFormula: 'F(x) = \\frac{x - a}{b - a},   a ≤ x ≤ b',
-    meanFormula: 'E[X] = \\frac{a + b}{2}',
-    varianceFormula: 'Var(X) = \\frac{(b - a)^2}{12}',
+    meanFormula: '\\mathbb{E}[X] = \\frac{a + b}{2}',
+    varianceFormula: '\\operatorname{Var}(X) = \\frac{(b - a)^2}{12}',
     rFunctions: {
       density: 'dunif(x, min = a, max = b)',
       probability: 'punif(q, min = a, max = b)',
@@ -375,19 +319,12 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
   uniform_discrete: {
     id: 'uniform_discrete',
     name: 'Uniform Distribution (Discrete)',
-    family: 'Discrete Distributions',
     type: 'discrete',
     support: 'k ∈ {a, a + 1, ..., b}',
     description:
       'A discrete distribution where a finite set of sequential integer outcomes {a, ..., b} are all strictly equiprobable. Each of the N = b - a + 1 outcomes has probability 1 / N.',
-    useCases: [
-      'Rolling a fair standard 6-sided die: outcomes {1, 2, 3, 4, 5, 6}',
-      'Randomly selecting a student by ID number from an enrolled roster 1 to N',
-      'Sampling without replacement or lottery ball selection from a numbered cage',
-      'Randomizing test and control group assignments across treatment arms',
-    ],
     realWorldScenario:
-      'A board game uses an eight-sided die numbered 1 to 8 (a = 1, b = 8). Each outcome is equally likely with probability 1/8 = 0.125. Players need to compute the probability of rolling a number between 3 and 7.',
+      'A fair six-sided die can show any of six numbered outcomes, and each outcome is equally likely.',
     parameters: [
       {
         id: 'a',
@@ -412,10 +349,10 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
         integerOnly: true,
       },
     ],
-    pmfPdfFormula: 'P(X = k) = \\frac{1}{b - a + 1},   k ∈ \\{a, a + 1, ..., b\\}',
+    pmfPdfFormula: 'P(X = k) = \\frac{1}{b - a + 1}, \\quad k \\in \\{a, a + 1, \\ldots, b\\}',
     cdfFormula: 'F(k) = \\frac{\\lfloor k \\rfloor - a + 1}{b - a + 1},   a ≤ k ≤ b',
-    meanFormula: 'E[X] = \\frac{a + b}{2}',
-    varianceFormula: 'Var(X) = \\frac{(b - a + 1)^2 - 1}{12}',
+    meanFormula: '\\mathbb{E}[X] = \\frac{a + b}{2}',
+    varianceFormula: '\\operatorname{Var}(X) = \\frac{(b - a + 1)^2 - 1}{12}',
     rFunctions: {
       density: 'sample(a:b, size = n, replace = TRUE)',
       probability: 'punif(floor(q), min = a - 0.5, max = b + 0.5)',
@@ -428,19 +365,12 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
   gamma: {
     id: 'gamma',
     name: 'Gamma Distribution',
-    family: 'Continuous Distributions',
     type: 'continuous',
     support: 'x ∈ (0, +∞)',
     description:
-      'A versatile two-parameter continuous distribution for positive-valued random variables. It models the waiting time until the α-th arrival in a Poisson process with rate β. It generalizes the Exponential (α = 1) and Chi-square (α = k/2, β = 1/2) distributions, and serves as a conjugate prior for Poisson and Normal precision parameters in Bayesian statistics.',
-    useCases: [
-      'Total waiting time until the α-th event in a Poisson process',
-      'Rainfall accumulation amounts during severe storms',
-      'Insurance claim loss amounts and aggregate risk modeling',
-      'Conjugate prior distribution for the rate parameter in Bayesian Poisson inference',
-    ],
+      'Models the total waiting time until several events have happened. The shape parameter affects how the waiting times are distributed.',
     realWorldScenario:
-      'A server cluster can withstand up to α = 3 memory leak spikes before needing a restart. Spikes occur according to a Poisson process at a rate of β = 0.5 spikes per hour. Engineers model the total operational time before the 3rd spike triggers a restart.',
+      'A team records the total time it waits for several service requests to arrive.',
     parameters: [
       {
         id: 'shape',
@@ -463,10 +393,10 @@ export const DISTRIBUTION_CATALOG: Record<DistributionId, DistributionMeta> = {
         default: 1,
       },
     ],
-    pmfPdfFormula: 'f(x) = \\frac{\\beta^\\alpha}{\\Gamma(\\alpha)} x^{\\alpha - 1} e^{-\\beta x},   x > 0',
+    pmfPdfFormula: 'f(x) = \\frac{\\beta^\\alpha}{\\Gamma(\\alpha)} x^{\\alpha - 1} e^{-\\beta x}, \\quad x > 0',
     cdfFormula: 'F(x) = \\frac{\\gamma(\\alpha, \\beta x)}{\\Gamma(\\alpha)} = P(\\alpha, \\beta x)  (Lower incomplete gamma ratio)',
-    meanFormula: 'E[X] = \\frac{\\alpha}{\\beta}',
-    varianceFormula: 'Var(X) = \\frac{\\alpha}{\\beta^2}',
+    meanFormula: '\\mathbb{E}[X] = \\frac{\\alpha}{\\beta}',
+    varianceFormula: '\\operatorname{Var}(X) = \\frac{\\alpha}{\\beta^2}',
     rFunctions: {
       density: 'dgamma(x, shape = alpha, rate = beta)',
       probability: 'pgamma(q, shape = alpha, rate = beta)',

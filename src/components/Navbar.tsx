@@ -27,7 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
           </div>
           <div>
             <div className="brand-title">Statistical Distributions Study App</div>
-            <div className="brand-subtitle">BIOSTAT 615 · Statistical Computing</div>
+            <div className="brand-subtitle">BIOSTAT 615 · Statistical Programming</div>
           </div>
         </div>
 

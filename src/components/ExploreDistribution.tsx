@@ -8,6 +8,7 @@ import { computeDistributionStats, getDomainBounds } from '../lib/distributions'
 import { validateParams } from '../lib/validation';
 import { DistributionPlot } from './DistributionPlot';
 import { RCodeCallout } from './RCodeCallout';
+import { MathFormula } from './MathFormula';
 import {
   Sliders,
   Calculator,
@@ -108,7 +109,7 @@ export const ExploreDistribution: React.FC = () => {
       params,
       lowerBound,
       upperBound,
-      highlightInterval: calcMode !== 'quantile',
+      calcMode,
       plotType,
       customDomain: domain,
     });
@@ -117,60 +118,111 @@ export const ExploreDistribution: React.FC = () => {
   const stepSize = meta.type === 'discrete' ? 1 : (domain.max - domain.min) / 100;
 
   return (
-    <div className="explore-grid">
-      {/* Left Sidebar: Distribution Selection & Parameter Controls */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-        {/* Distribution Selector Card */}
-        <div className="card">
-          <div className="card-title">
-            <Layers size={18} color="#2563eb" />
-            <span>Select Distribution</span>
-          </div>
-
-          <div style={{ marginBottom: '0.75rem' }}>
-            <select
-              value={selectedDistId}
-              onChange={(e) => handleSelectDistribution(e.target.value as DistributionId)}
-              style={{
-                width: '100%',
-                padding: '0.6rem 0.75rem',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px solid var(--border-medium)',
-                fontSize: '0.9rem',
-                fontWeight: 600,
-                color: 'var(--text-main)',
-                background: '#ffffff',
-              }}
-            >
-              <optgroup label="Continuous Distributions">
-                <option value="normal">Normal (Gaussian)</option>
-                <option value="exponential">Exponential</option>
-                <option value="gamma">Gamma</option>
-                <option value="uniform_continuous">Uniform (Continuous)</option>
-              </optgroup>
-              <optgroup label="Discrete Distributions">
-                <option value="binomial">Binomial</option>
-                <option value="poisson">Poisson</option>
-                <option value="negative_binomial">Negative Binomial</option>
-                <option value="geometric">Geometric</option>
-                <option value="uniform_discrete">Uniform (Discrete)</option>
-                <option value="bernoulli">Bernoulli</option>
-              </optgroup>
-            </select>
-          </div>
-
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span className={`badge ${meta.type === 'continuous' ? 'badge-blue' : 'badge-purple'}`}>
-              {meta.type.toUpperCase()}
-            </span>
-            <span className="badge badge-teal">{meta.family}</span>
-          </div>
+    <div className="explore-page">
+      <div className="card">
+        <div className="card-title">
+          <Layers size={18} color="var(--primary)" />
+          <span>Select Distribution</span>
         </div>
 
+        <div style={{ marginBottom: '0.75rem' }}>
+          <select
+            value={selectedDistId}
+            onChange={(e) => handleSelectDistribution(e.target.value as DistributionId)}
+            style={{
+              width: '100%',
+              padding: '0.6rem 0.75rem',
+              borderRadius: 'var(--radius-sm)',
+              border: '1px solid var(--border-medium)',
+              fontSize: '0.9rem',
+              fontWeight: 600,
+              color: 'var(--text-main)',
+              background: '#ffffff',
+            }}
+          >
+            <optgroup label="Discrete Distributions">
+              <option value="bernoulli">Bernoulli</option>
+              <option value="binomial">Binomial</option>
+              <option value="poisson">Poisson</option>
+              <option value="negative_binomial">Negative Binomial</option>
+              <option value="geometric">Geometric</option>
+              <option value="uniform_discrete">Uniform (Discrete)</option>
+            </optgroup>
+            <optgroup label="Continuous Distributions">
+              <option value="normal">Normal (Gaussian)</option>
+              <option value="exponential">Exponential</option>
+              <option value="gamma">Gamma</option>
+              <option value="uniform_continuous">Uniform (Continuous)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+          <span className={`badge ${meta.type === 'continuous' ? 'badge-blue' : 'badge-purple'}`}>
+            {meta.type.toUpperCase()}
+          </span>
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="card-title">
+          <BookOpen size={18} color="var(--primary)" />
+          <span>Concept Overview & Application</span>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+          <div>
+            <h4 style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '0.35rem' }}>
+              Probability Function
+            </h4>
+            <MathFormula formula={meta.pmfPdfFormula} className="concept-formula" />
+            <h4 className="moments-heading">Expectation and Variance</h4>
+            <div className="moments-grid">
+              <div className="moment-formula">
+                <span>Expected value</span>
+                <MathFormula formula={meta.meanFormula} className="concept-formula moment-equation" />
+              </div>
+              <div className="moment-formula">
+                <span>Variance</span>
+                <MathFormula formula={meta.varianceFormula} className="concept-formula moment-equation" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="moments-heading">What it models</h4>
+            <p className="distribution-description">
+              {meta.description}
+            </p>
+            <h4 className="moments-heading">
+              Real-World Scenario
+            </h4>
+            <div
+              style={{
+                background: 'var(--secondary-light)',
+                border: '1px solid #99f6e4',
+                borderRadius: 'var(--radius-sm)',
+                padding: '0.75rem',
+                fontSize: '0.85rem',
+                color: 'var(--secondary)',
+                marginBottom: '0.75rem',
+                lineHeight: 1.5,
+              }}
+            >
+              {meta.realWorldScenario}
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div className="explore-grid">
+        {/* Parameter Controls and Probability Settings */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         {/* Interactive Parameter Controls */}
         <div className="card">
           <div className="card-title">
-            <Sliders size={18} color="#2563eb" />
+            <Sliders size={18} color="var(--primary)" />
             <span>Parameter Controls</span>
           </div>
 
@@ -180,7 +232,8 @@ export const ExploreDistribution: React.FC = () => {
               <div key={param.id} className="control-group">
                 <div className="control-label-row">
                   <span className="control-label">
-                    {param.label} ({param.symbol})
+                    {param.label}
+                    {!param.label.endsWith(`(${param.symbol})`) && ` (${param.symbol})`}
                   </span>
                   <span className="control-val">{currentVal}</span>
                 </div>
@@ -202,7 +255,7 @@ export const ExploreDistribution: React.FC = () => {
         {/* Dynamic Probability Shading & Calculation Settings */}
         <div className="card">
           <div className="card-title">
-            <Calculator size={18} color="#2563eb" />
+            <Calculator size={18} color="var(--primary)" />
             <span>Probability & Shading</span>
           </div>
 
@@ -333,7 +386,7 @@ export const ExploreDistribution: React.FC = () => {
         </div>
       </div>
 
-      {/* Right Main Panel: Distribution Plot, Statistics, R Code Callout, and Conceptual Overview */}
+      {/* Distribution Plot, R Code Callout, and Summary Statistics */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         {/* Main Plot Card */}
         <div className="card">
@@ -352,7 +405,13 @@ export const ExploreDistribution: React.FC = () => {
                 {meta.name}
               </h2>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                {meta.type === 'continuous' ? 'Probability Density Function (PDF)' : 'Probability Mass Function (PMF)'} with dynamic interval shading
+                {plotType === 'cdf'
+                  ? meta.type === 'discrete'
+                    ? 'Cumulative Mass Function (CMF)'
+                    : 'Cumulative Distribution Function (CDF)'
+                  : meta.type === 'continuous'
+                    ? 'Probability Density Function (PDF)'
+                    : 'Probability Mass Function (PMF)'}
               </p>
             </div>
 
@@ -370,10 +429,20 @@ export const ExploreDistribution: React.FC = () => {
                 className={`nav-tab-btn ${plotType === 'cdf' ? 'active' : ''}`}
               >
                 <TrendingUp size={15} />
-                <span>Cumulative (CDF)</span>
+                <span>{meta.type === 'discrete' ? 'Cumulative (CMF)' : 'Cumulative (CDF)'}</span>
               </button>
             </div>
           </div>
+
+          <p className="plot-view-description" aria-live="polite">
+            {plotType === 'cdf'
+              ? meta.type === 'discrete'
+                ? 'The CMF shows the cumulative probability of an outcome at or below x. Each bar includes the probability mass from the smallest outcome through x.'
+                : 'The CDF shows the cumulative probability that a value is less than or equal to x. The curve rises from 0 toward 1 as x increases; the selected range is highlighted beneath the curve.'
+              : meta.type === 'discrete'
+                ? 'Each bar shows the probability of one possible outcome. If a range is selected, highlighted bars show the outcomes it includes.'
+                : 'The curve shows probability density, not probability at a single value. Probability over a range is the area beneath the curve; when a range is selected, that area is highlighted.'}
+          </p>
 
           {/* Chart Component */}
           <DistributionPlot
@@ -382,6 +451,7 @@ export const ExploreDistribution: React.FC = () => {
             plotType={plotType}
             calcMode={calcMode}
             quantileValue={calcMode === 'quantile' ? quantileValue : undefined}
+            meanValue={stats.mean}
             lowerBound={lowerBound}
             upperBound={upperBound}
           />
@@ -397,7 +467,7 @@ export const ExploreDistribution: React.FC = () => {
         {/* Summary Statistics Card */}
         <div className="card">
           <div className="card-title">
-            <Sparkles size={18} color="#2563eb" />
+            <Sparkles size={18} color="var(--primary)" />
             <span>Theoretical Summary Metrics</span>
           </div>
 
@@ -405,17 +475,11 @@ export const ExploreDistribution: React.FC = () => {
             <div className="stat-item">
               <div className="stat-label">Expected Value E[X]</div>
               <div className="stat-value">{stats.mean.toFixed(3)}</div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-                Formula: {meta.meanFormula}
-              </div>
             </div>
 
             <div className="stat-item">
               <div className="stat-label">Variance Var(X)</div>
               <div className="stat-value">{stats.variance.toFixed(3)}</div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-                Formula: {meta.varianceFormula}
-              </div>
             </div>
 
             <div className="stat-item">
@@ -436,67 +500,7 @@ export const ExploreDistribution: React.FC = () => {
           </div>
         </div>
 
-        {/* Conceptual Understanding & Real-World Example Card */}
-        <div className="card">
-          <div className="card-title">
-            <BookOpen size={18} color="#2563eb" />
-            <span>Concept Overview & Application</span>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
-            <div>
-              <h4 style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '0.35rem' }}>
-                Mathematical Formulation
-              </h4>
-              <div
-                style={{
-                  background: 'var(--bg-subtle)',
-                  padding: '0.65rem 0.85rem',
-                  borderRadius: 'var(--radius-sm)',
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.82rem',
-                  color: 'var(--text-main)',
-                  border: '1px solid var(--border-light)',
-                  marginBottom: '0.75rem',
-                }}
-              >
-                {meta.pmfPdfFormula}
-              </div>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                {meta.description}
-              </p>
-            </div>
-
-            <div>
-              <h4 style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '0.35rem' }}>
-                Real-World Teaching Scenario
-              </h4>
-              <div
-                style={{
-                  background: '#f0fdf4',
-                  border: '1px solid #bbf7d0',
-                  borderRadius: 'var(--radius-sm)',
-                  padding: '0.75rem',
-                  fontSize: '0.85rem',
-                  color: '#166534',
-                  marginBottom: '0.75rem',
-                  lineHeight: 1.5,
-                }}
-              >
-                {meta.realWorldScenario}
-              </div>
-
-              <h4 style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)', marginBottom: '0.25rem' }}>
-                Common Statistical Use Cases:
-              </h4>
-              <ul style={{ paddingLeft: '1.2rem', fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-                {meta.useCases.map((uc, i) => (
-                  <li key={i}>{uc}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+      </div>
       </div>
     </div>
   );
