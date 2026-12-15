@@ -1,6 +1,8 @@
 # Statistical Distributions Study App — Project Specification
 
-> **Revised implementation plan:** This project will use React and Vite as the primary implementation. The app will be deployed to Vercel. R Shiny is not the primary platform, but R remains the course context and the app will show the corresponding R probability/code syntax. GitHub Pages will not be used for the live app or the main deployment.
+> **Updated product direction (Dec 15, 2026):** The app opens to a Home page, with a hamburger dropdown for navigation to Home and the three learning sections. Compare Curves is now Compare Distributions and presents its teaching examples as a scrollable sequence with a table of contents. See the section requirements below for the updated layouts and interactions.
+>
+> **Implementation and deployment:** This project uses React and Vite as the primary implementation and will be deployed to Vercel. R Shiny is not the primary platform, but R remains the course context and the app will show corresponding R probability and simulation code. GitHub Pages will not be used for the live app or the main deployment.
 
 ## Purpose
 This project is an educational React/Vite web app for exploring statistical distributions used in introductory and intermediate statistics courses. The app is designed as a study guide and self-learning tool for undergraduate and graduate students. It emphasizes visual intuition, parameter sensitivity, probability calculations, and quick concept checks rather than heavy statistical analysis.
@@ -75,32 +77,37 @@ Each distribution should have:
 - summary statistics (mean, variance, support, parameter names)
 - one or more example scenarios
 
-## App Structure
-The app should include three tabs:
+## App Structure and Navigation
+The app should have four destinations:
 
-1. Explore Distributions
-2. Compare Curves
-3. Concept Flashcards
+1. Home
+2. Explore Distributions
+3. Compare Distributions
+4. Concept Flashcards
 
-## Required Tabs
+The app opens to Home. A hamburger button should open a dropdown navigation menu available from every destination, with links to Home and all three learning sections. Students should be able to return Home or move directly to any section from anywhere in the app.
+
+### Home
+Use a two-column layout on larger screens. The left side contains two large educational blocks:
+- “What is a probability distribution?” — a brief, beginner-friendly plain-language explanation.
+- “What is the difference between discrete and continuous probability distributions?” — a plain-language comparison.
+
+The right side contains three large, icon-bearing buttons linking to Explore Distributions, Compare Distributions, and Concept Flashcards. The layout should adapt to smaller screens without losing the content or navigation.
+
+## Required App Sections
 
 ### 1) Explore Distributions
 This should be the main learning surface.
 
-Recommended behavior:
-- User selects one distribution from a sidebar or tab drop-down
-- A panel displays:
-  - distribution overview
-  - formula and notation
-  - assumptions and use cases
-  - parameter controls
-  - distribution plot
-  - CDF or cumulative plot (optional but recommended)
-  - summary card showing mean, variance, support, and parameter values
-  - short worked example
-- Parameter controls should update the plot dynamically
-- The interface should feel interactive but not overwhelming
-- The app must include Dynamic Shading for Probabilities: users can set a probability range by dragging sliders or choosing lower and upper bounds, and the exact region under the curve is shaded while the calculated probability is displayed
+Page flow and layout:
+- The first task is selecting a distribution.
+- Directly below the selector, show the selected distribution’s concept overview and application.
+- Below that, show parameter sliders on the left and the distribution chart on the right on larger screens. Stack the controls and chart on smaller screens.
+- Place the reactive R code callout below the chart and the summary statistics after the code callout.
+- Keep the existing PDF/PMF and CDF view toggle in this section.
+- Mark the theoretical mean on PDF/PMF plots with a labeled vertical reference line, including when a discrete distribution’s mean falls between integer outcomes. Do not show the mean marker on the CDF view.
+- Parameter controls should update the plot dynamically. Keep the interface interactive but not overwhelming.
+- Include dynamic probability shading: users can set a probability range by adjusting bounds, and the selected region is shaded while the calculated probability is displayed.
 
 Required probability features:
 - support both left-tail probability commands and interval probability calculations
@@ -134,48 +141,52 @@ For each distribution, the agent should define reusable logic for:
 - summary metrics
 - formula metadata
 
-### 2) Compare Curves
-This tab should let students compare the behavior of multiple distributions side by side.
+### 2) Compare Distributions
+This section teaches important distribution relationships through a scrollable sequence of examples, rather than a top-level preset selector.
 
-Recommended behavior:
-- User chooses one or more distributions from a multi-select control
-- User picks the plot type:
-  - PMF/PDF overlay
-  - CDF overlay
-  - probability comparison at a selected point
-- User sets relevant parameters for each selected distribution
-- Results update instantly
+Page structure and behavior:
+- Begin with a brief overview of the section.
+- Show a side table of contents with links to each concept section so students can jump to it.
+- Present all concept sections in the page for students to explore by scrolling.
+- Each concept section includes a short explanation, an appropriate chart, and interactive controls. Use consistent labels, colors, and axes where they aid comparison.
+- Show PDF/PMF comparisons only. Do not include a CDF/CMF toggle on this page.
+- Present the concepts in this order:
+  1. Binomial versus Poisson
+  2. Central Limit Theorem (CLT)
+  3. Law of Large Numbers (LLN)
+  4. The sum of two Normal distributions
+  5. The effect of standard deviation on a Normal distribution
+  6. Exponential versus Gamma
+  7. Poisson versus Negative Binomial
 
-Best practice:
-- Keep the visual comparison to a small number of distributions at once
-- Use consistent axes when possible
-- Distinguish curves using color and labels
-- Provide a brief interpretation text beneath the plot
-
-Example comparison tasks:
-- compare Poisson and negative binomial under different means/dispersion settings
-- compare exponential and gamma at different rate and shape values
-- compare discrete distributions (Bernoulli, binomial, Poisson) on one plot
-- compare normal, uniform, and exponential under chosen parameters
+Concept-specific interactions:
+- **Binomial versus Poisson:** Let students adjust the Binomial sample size \(n\) and success probability \(p\). Link the Poisson rate to \(\lambda = n p\) so it remains the matching approximation.
+- **CLT:** Let students choose any of the app’s 10 distributions as the source population and adjust sample size. Update one chart showing the distribution of many simulated sample averages, with a Normal curve overlay. Include a short prompt encouraging students to try the skewed Exponential distribution.
+- **LLN:** Let students choose any of the app’s 10 distributions. Provide Run and Reset controls and chart the running sample average approaching the theoretical mean as observations accumulate.
+- **Sum of two Normals:** Show two independent Normal component distributions and their resulting sum together. Let students adjust the mean and standard deviation of each component; show the sum’s theoretical mean and variance.
+- **Normal standard deviation:** Overlay multiple Normal curves so students can compare the effect of different standard deviations at once. Allow the standard deviations to be adjusted.
+- **Exponential versus Gamma:** Use a shared, adjustable rate for both distributions and let students adjust the Gamma shape, emphasizing the relationship between Exponential and Gamma with shape 1.
+- **Poisson versus Negative Binomial:** Keep the means matched. Hold the Poisson rate fixed and let students adjust the Negative Binomial size/dispersion parameter, linking its success probability as needed to preserve the shared mean.
 
 ### 3) Concept Flashcards
 This is a lightweight active-learning component, but it should primarily use real-world scenarios rather than abstract definition recall.
 
-Recommended functionality:
-- card deck of realistic statistical scenarios tied to the distributions
-- each card asks the user to choose the best matching distribution from a small set of options
-- after submission, the app reveals the correct answer and explains why it fits the scenario
-- the explanation should connect the scenario to the distribution’s assumptions, parameter structure, and interpretation
-- the app should generate realistic simulation inputs based on the scenario using the correct distribution and the scenario parameters
-- example: for a scenario about number of defects per inspection unit, the app generates `rpois(n = 100, lambda = 3)` or equivalent input values as a worked example
-- option to mark a card as “favorite” or “need review”
-- short quiz mode with score tracking
-- progress indicator for card completion
+Begin the section with an overview such as: “Try It! Practice identifying which distribution should be used for each scenario described.”
+
+Question bank and set flow:
+- Maintain a curated bank of 50 realistic scenario cards, balanced overall with five cards for each of the 10 distributions.
+- Present cards in sets of 10. Randomly select 10 unseen cards from the remaining bank without replacement; individual sets do not need to include one card per distribution.
+- Do not repeat cards until all 50 have been used. Once the bank is exhausted, start a newly shuffled cycle.
+- Require the student to answer all 10 cards before starting the next set.
+- Track the score per set and reset it for each new set.
+- Students can flag cards they do not understand. Keep flagged cards in a separate review mode.
+- Preserve the current set, answers, and flags while navigating between app sections during the current session; reset them on a full browser reload.
 
 Required flashcard logic:
-- each scenario should map clearly to one target distribution
-- user answer should be multiple choice, not free text
-- after clicking an answer, reveal the correct distribution, a brief justification, and the simulation inputs corresponding to the chosen scenario
+- Ask: “Which probability distribution best models this random variable?”
+- Each scenario should map clearly to one target distribution, and the answer should be multiple choice, not free text.
+- After answering, reveal the correct distribution, a brief justification, diagnostic signals, R simulation code, and a graph for the scenario.
+- The graph should visualize simulated sample values with the corresponding theoretical distribution overlaid, using a suitable discrete or continuous chart.
 - the scenario should show how the exact distribution would be parameterized in R, e.g. `rbinom(n, size, prob)`, `rpois(n, lambda)`, `rexp(n, rate)`, `rnorm(n, mean, sd)`
 - the app should emphasize applied reasoning: what kind of outcome is being counted, timed, measured, or classified?
 
@@ -206,13 +217,15 @@ Design preferences:
 - readable plots with clear labels and legends
 - direct access to probability calculations and code examples without extra navigation
 - scenario flashcards that feel contextual and applied, not abstract
+- hamburger dropdown navigation should be available on Home and all learning sections
+- use responsive layouts for Home, comparison sections, controls, and charts
 
 The app should support a simple but polished learning flow:
-1. Choose a distribution or scenario
-2. Adjust parameters
-3. see the curve and probability region change
-4. read the explanation and formula context
-5. view the matching R code needed to reproduce the calculation
+1. Start on Home and choose one of the three learning sections, or navigate with the hamburger menu.
+2. Select a distribution or concept.
+3. Adjust parameters or run a simulation.
+4. Observe the curve, comparison, or probability region change.
+5. Read the explanation and view the matching R code where applicable.
 
 ## Correctness and Validation
 Correctness should be checked in three ways:
@@ -224,7 +237,9 @@ Recommended validation tasks:
 - verify probability calculations satisfy 0 <= P <= 1 for valid bounds
 - verify interval probabilities for both discrete and continuous distributions
 - verify that displayed R code exactly matches the selected distribution and parameter values
-- verify flashcards reveal the correct answer and a logical explanation
+- verify the CLT and LLN simulations show their stated theoretical behavior
+- verify each flashcard graph matches its scenario parameters and overlays simulated values with the corresponding theoretical distribution
+- verify flashcard sets contain 10 unique unseen cards, require all answers before advancing, and track scores and flags as specified
 - verify unsupported parameter combinations show validation errors or safe defaults
 
 At minimum, the project should include unit tests for probability, quantile, summary-statistic, and parameter-validation helpers. Tests should run locally and in CI before deployment.
@@ -246,14 +261,13 @@ The preferred default is a lean but polished setup. Dependencies should be limit
 R is an important course-facing reference language: the app should dynamically display equivalent R expressions (for example, `pnorm()`, `qnorm()`, `dbinom()`, or `rpois()`), but R is not required to run the deployed React app.
 
 ### Scope and project boundaries
-The required scope is the full app described in this document: all 10 distributions, three tabs, probability shading, reactive R code examples, and scenario-based flashcards.
+The required scope is the full app described in this document: all 10 distributions, the Home page and three learning sections, probability shading, reactive R code examples, interactive distribution comparisons, and the 50-card scenario-based flashcard bank with randomized sets and simulation graphs.
 
 A working R Shiny implementation is not required for the final React submission. It may be pursued only as an optional stretch prototype after the React application is complete.
 
 Recommended stretch goals:
-- simulation-based teaching tools showing repeated draws and convergence behavior
-- law of large numbers or sampling variability demonstrations
-- flashcard favorites, difficulty tags, or filtered decks
+- additional simulation-based teaching tools beyond the required CLT and LLN examples
+- flashcard difficulty tags or other filtered-deck options
 - more advanced comparison views or richer annotation
 - an optional R Shiny prototype, if time permits
 
@@ -265,8 +279,9 @@ The project should use modular, maintainable pieces. Recommended structure:
 - `src/main.jsx` or `src/main.tsx`
 - `src/App.jsx` or `src/App.tsx`
 - `src/components/`
+  - `Home.tsx`
   - `ExploreDistribution.tsx`
-  - `CompareCurves.tsx`
+  - `CompareDistributions.tsx`
   - `Flashcards.tsx`
   - `DistributionPlot.tsx`
   - `RCodeCallout.tsx`
@@ -277,6 +292,7 @@ The project should use modular, maintainable pieces. Recommended structure:
   - `distributions.ts`
   - `probability.ts`
   - `plotting.ts`
+  - `simulation.ts`
   - `validation.ts`
 - `src/styles/`
 - `README.md`
@@ -344,13 +360,18 @@ Deployment risk:
 ## Acceptance Criteria
 The implementation is successful if:
 - the app contains all 10 target distributions
-- all three tabs are present and usable
+- the app opens to Home and provides navigation from every section to Home and the three learning sections
+- Home contains the two requested plain-language explanations and three icon-bearing section buttons
 - each distribution includes an explanatory panel and interactive parameter controls
 - each Explore panel supports dynamic probability shading across a user-selected range
 - each Explore panel includes a React-generated R code callout that matches the slider values and selected calculation
-- the comparison tab allows side-by-side curve comparison
+- Explore marks the theoretical mean on PDF/PMF plots and retains its CDF view
+- Compare Distributions presents the seven specified concepts in a scrollable page with an overview, side table of contents, appropriate controls, and PDF/PMF-only visualizations
+- the CLT, LLN, and distribution-comparison controls preserve the parameter relationships specified in this document
 - flashcards contain scenario-based distribution choice questions rather than abstract memorization prompts
-- flashcards reveal the correct answer, explain why it is correct, and generate realistic R simulation inputs
+- flashcards use the requested prompt, a 50-card bank balanced across the 10 distributions, and randomized sets of 10 unseen cards
+- flashcards require all answers before advancing, score each set, provide a separate flagged-card review mode, and preserve progress across in-app navigation for the current session
+- answered flashcards reveal the correct answer, explanation, R simulation code, and a graph of simulated values with the theoretical distribution overlaid
 - unit and interaction tests cover core calculations and UI behavior
 - the app is responsive and visually coherent
 - the final deployment is publicly accessible through Vercel
@@ -364,30 +385,32 @@ The implementation is successful if:
 - implement shared plotting and statistical helpers
 - establish validation and test scaffolding
 
-### Milestone 2: Explore tab
+### Milestone 2: Home and Explore sections
+- build the Home page and shared hamburger navigation
 - build distribution selector and parameter controls
 - implement plot and summary panels
 - add dynamic probability shading and calculation logic
+- mark the theoretical mean on PDF/PMF plots
 - add the R code callout beneath the plot
 - verify all distributions work correctly
 
-### Milestone 3: Compare Curves tab
-- build multi-select comparison workflow
-- implement overlay plots and parameter controls
-- add interpretation text and validation
-- confirm parameter and distribution logic are visually interpretable
+### Milestone 3: Compare Distributions section
+- build the scrollable concept sections and side table of contents
+- implement the seven specified comparisons and simulation demonstrations
+- implement section-specific controls and preserve required parameter relationships
+- verify plots and interpretations are statistically correct
 
-### Milestone 4: Flashcards tab
-- create a scenario-based question bank
+### Milestone 4: Concept Flashcards section
+- create the 50-card scenario-based question bank
 - implement multiple-choice answer flow
-- reveal the correct answer, explanation, and R simulation inputs
-- add review/favorite logic and quiz scoring
+- reveal the correct answer, explanation, R simulation code, and matching graph
+- implement randomized sets, per-set scoring, flagged-card review, and in-session progress
 
 ### Milestone 5: Nov 23 checkpoint
 - confirm the React app loads successfully
-- demonstrate initial React/Vite setup and routing/tabs
+- demonstrate initial React/Vite setup and app navigation
 - include as many complete Explore distributions and probability calculations as feasible
-- demonstrate at least one Compare Curves workflow and basic flashcards
+- demonstrate at least one distribution-comparison workflow and basic flashcards
 - document local setup and planned Vercel deployment
 
 ### Milestone 6: final deployment and documentation

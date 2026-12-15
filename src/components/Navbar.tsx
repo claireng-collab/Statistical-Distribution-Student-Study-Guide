@@ -1,7 +1,8 @@
 import React from 'react';
-import { Compass, GitCompare, GraduationCap, BarChart } from 'lucide-react';
+import { useState } from 'react';
+import { BarChart, Compass, GitCompare, GraduationCap, Menu, X } from 'lucide-react';
 
-export type ActiveTab = 'explore' | 'compare' | 'flashcards';
+export type ActiveTab = 'home' | 'explore' | 'compare' | 'flashcards';
 
 interface NavbarProps {
   activeTab: ActiveTab;
@@ -9,6 +10,13 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navigateTo = (tab: ActiveTab) => {
+    onTabChange(tab);
+    setIsMenuOpen(false);
+  };
+
   return (
     <header className="app-header">
       <div className="header-content">
@@ -23,35 +31,58 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
           </div>
         </div>
 
-        {/* Primary Tabs */}
-        <nav className="nav-tabs">
+        <div className="navigation-menu">
           <button
-            onClick={() => onTabChange('explore')}
-            className={`nav-tab-btn ${activeTab === 'explore' ? 'active' : ''}`}
-            id="tab-explore"
+            aria-controls={isMenuOpen ? 'primary-navigation' : undefined}
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="menu-toggle"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            type="button"
           >
-            <Compass size={16} />
-            <span>1. Explore Distributions</span>
+            {isMenuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
 
-          <button
-            onClick={() => onTabChange('compare')}
-            className={`nav-tab-btn ${activeTab === 'compare' ? 'active' : ''}`}
-            id="tab-compare"
-          >
-            <GitCompare size={16} />
-            <span>2. Compare Curves</span>
-          </button>
-
-          <button
-            onClick={() => onTabChange('flashcards')}
-            className={`nav-tab-btn ${activeTab === 'flashcards' ? 'active' : ''}`}
-            id="tab-flashcards"
-          >
-            <GraduationCap size={16} />
-            <span>3. Concept Flashcards</span>
-          </button>
-        </nav>
+          {isMenuOpen && (
+            <nav aria-label="Main navigation" className="navigation-dropdown" id="primary-navigation">
+              <button
+                aria-current={activeTab === 'home' ? 'page' : undefined}
+                className={`navigation-link ${activeTab === 'home' ? 'active' : ''}`}
+                onClick={() => navigateTo('home')}
+                type="button"
+              >
+                Home
+              </button>
+              <button
+                aria-current={activeTab === 'explore' ? 'page' : undefined}
+                className={`navigation-link ${activeTab === 'explore' ? 'active' : ''}`}
+                onClick={() => navigateTo('explore')}
+                type="button"
+              >
+                <Compass size={16} />
+                <span>Explore Distributions</span>
+              </button>
+              <button
+                aria-current={activeTab === 'compare' ? 'page' : undefined}
+                className={`navigation-link ${activeTab === 'compare' ? 'active' : ''}`}
+                onClick={() => navigateTo('compare')}
+                type="button"
+              >
+                <GitCompare size={16} />
+                <span>Compare Distributions</span>
+              </button>
+              <button
+                aria-current={activeTab === 'flashcards' ? 'page' : undefined}
+                className={`navigation-link ${activeTab === 'flashcards' ? 'active' : ''}`}
+                onClick={() => navigateTo('flashcards')}
+                type="button"
+              >
+                <GraduationCap size={16} />
+                <span>Concept Flashcards</span>
+              </button>
+            </nav>
+          )}
+        </div>
       </div>
     </header>
   );
