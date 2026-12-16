@@ -215,18 +215,7 @@ export const ExploreDistribution: React.FC = () => {
             <h4 className="moments-heading">
               Real-World Scenario
             </h4>
-            <div
-              style={{
-                background: 'var(--secondary-light)',
-                border: '1px solid #99f6e4',
-                borderRadius: 'var(--radius-sm)',
-                padding: '0.75rem',
-                fontSize: '0.85rem',
-                color: 'var(--secondary)',
-                marginBottom: '0.75rem',
-                lineHeight: 1.5,
-              }}
-            >
+            <div className="distribution-scenario">
               {meta.realWorldScenario}
             </div>
           </div>

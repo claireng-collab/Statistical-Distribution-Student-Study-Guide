@@ -387,6 +387,17 @@ input, select {
   line-height: 1.5;
 }
 
+.distribution-scenario {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #ddd6fe;
+  border-radius: var(--radius-sm);
+  background: var(--accent-purple-light);
+  color: var(--accent-purple);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 .plot-view-description {
   margin: 0 0 1rem;
   padding: 0.65rem 0.75rem;
