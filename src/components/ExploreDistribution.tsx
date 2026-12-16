@@ -129,6 +129,15 @@ export const ExploreDistribution: React.FC = () => {
   return (
     <div className="explore-page">
       <div className="card">
+        <p>
+          Pick a distribution below to see how its formula, shape, and R code connect. Read the{' '}
+          <strong>Concept Overview &amp; Application</strong> box first, adjust the sliders to test
+          how parameters reshape the curve, and use <strong>Probability &amp; Shading</strong> to
+          verify how R calculates tail and interval probabilities.
+        </p>
+      </div>
+
+      <div className="card">
         <div className="card-title">
           <Layers size={18} color="var(--primary)" />
           <span>Select Distribution</span>
@@ -153,8 +162,8 @@ export const ExploreDistribution: React.FC = () => {
               <option value="bernoulli">Bernoulli</option>
               <option value="binomial">Binomial</option>
               <option value="poisson">Poisson</option>
-              <option value="negative_binomial">Negative Binomial</option>
               <option value="geometric">Geometric</option>
+              <option value="negative_binomial">Negative Binomial</option>
               <option value="uniform_discrete">Uniform (Discrete)</option>
             </optgroup>
             <optgroup label="Continuous Distributions">
@@ -220,9 +229,83 @@ export const ExploreDistribution: React.FC = () => {
             >
               {meta.realWorldScenario}
             </div>
-
           </div>
+
         </div>
+        {selectedDistId === 'bernoulli' && (
+          <div className="comparison-takeaway">
+            <strong>Try this:</strong> Slide <i>p</i> from <i>0.5</i> to <i>0.9</i> and watch both
+            bars—notice that the variance is largest at <i>p = 0.5</i> (maximum uncertainty) and
+            shrinks toward 0 as the outcome becomes nearly certain.
+          </div>
+        )}
+        {selectedDistId === 'binomial' && (
+          <div className="comparison-takeaway">
+            <strong>Try this:</strong> Keep <i>n = 15</i> and slide <i>p</i> from <i>0.5</i> down to{' '}
+            <i>0.1</i>. Notice how the bar chart shifts left and becomes strongly right-skewed—symmetry
+            only happens when <i>p = 0.5</i>.
+          </div>
+        )}
+        {selectedDistId === 'poisson' && (
+          <div className="comparison-takeaway">
+            <strong>Try this:</strong> Start at <i>λ = 1</i> (strongly right-skewed with a big bar at{' '}
+            <i>0</i>) and drag <i>λ</i> up to <i>10</i>. Notice that the peak shifts right, the
+            distribution becomes nearly symmetric, and both the mean and variance stay equal to{' '}
+            <i>λ</i>.
+          </div>
+        )}
+        {selectedDistId === 'negative_binomial' && (
+          <div className="comparison-takeaway">
+            <strong>Try this:</strong> Keep <i>p</i> fixed and drag <i>r</i> from <i>1</i> up to{' '}
+            <i>5</i>. At <i>r = 1</i>, it behaves like a Geometric distribution (most likely to
+            succeed right away); as <i>r</i> increases, the peak shifts away from <i>0</i> and the
+            spread widens.
+          </div>
+        )}
+        {selectedDistId === 'geometric' && (
+          <div className="comparison-takeaway">
+            <strong>Try this:</strong> Slide <i>p</i> from <i>0.2</i> to <i>0.8</i>. Notice that no
+            matter how small or large <i>p</i> is, the probability strictly decreases at each step.
+            A higher <i>p</i> just makes that drop-off much steeper and pulls the average wait time
+            closer to <i>1</i>.
+          </div>
+        )}
+        {selectedDistId === 'uniform_discrete' && (
+          <div className="comparison-takeaway">
+            <strong>Try this:</strong> Shift both endpoints up by the same amount and notice that only
+            the mean moves while the variance stays the same. Then widen the gap between the min and
+            max—every bar drops lower because total probability (<i>1</i>) has to be split across
+            more outcomes.
+          </div>
+        )}
+        {selectedDistId === 'normal' && (
+          <div className="comparison-takeaway">
+            <strong>Try this:</strong> Keep <i>μ = 0</i> and drag <i>σ</i> from <i>1</i> to <i>2</i>.
+            Because total area under the curve must stay equal to <i>1</i>, widening the spread
+            forces the peak height to drop.
+          </div>
+        )}
+        {selectedDistId === 'exponential' && (
+          <div className="comparison-takeaway">
+            <strong>Try this:</strong> Slide <i>λ</i> from <i>0.5</i> up to <i>2.0</i>. Because events
+            happen more frequently, long wait times become rare and short wait times dominate. Also,
+            notice how the average wait time (<i>1/λ</i>) shrinks as <i>λ</i> grows.
+          </div>
+        )}
+        {selectedDistId === 'gamma' && (
+          <div className="comparison-takeaway">
+            <strong>Try this:</strong> Hold <i>β</i> constant and drag <i>α</i> from <i>1</i> to{' '}
+            <i>5</i>: the peak moves away from <i>0</i> and becomes more bell-shaped. Then reset{' '}
+            <i>α = 1</i> and watch it collapse into an Exponential curve.
+          </div>
+        )}
+        {selectedDistId === 'uniform_continuous' && (
+          <div className="comparison-takeaway">
+            <strong>Try this:</strong> Drag the upper bound <i>b</i> farther from <i>a</i>. Because
+            the total area under the flat line must remain <i>1</i>, doubling the width forces the
+            density height <i>1/(b − a)</i> to cut in half.
+          </div>
+        )}
       </div>
 
       <div className="explore-grid">
@@ -267,6 +350,20 @@ export const ExploreDistribution: React.FC = () => {
             <Calculator size={18} color="var(--primary)" />
             <span>Probability & Shading</span>
           </div>
+          <p className="probability-note">
+            {meta.type === 'discrete' ? (
+              <>
+                In discrete distributions, the endpoints matter! Because outcomes are whole numbers,{' '}
+                <i>P(a ≤ X ≤ b)</i> subtracts <i>P(X ≤ a − 1)</i>, rather than{' '}
+                <i>P(X ≤ a)</i>.
+              </>
+            ) : (
+              <>
+                For continuous distributions, single points have zero probability (
+                <i>P(X = a) = 0</i>), so &lt; and ≤ give the exact same area.
+              </>
+            )}
+          </p>
 
           {/* Mode Selector */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.4rem', marginBottom: '1rem' }}>
@@ -438,7 +535,7 @@ export const ExploreDistribution: React.FC = () => {
                 className={`nav-tab-btn ${plotType === 'cdf' ? 'active' : ''}`}
               >
                 <TrendingUp size={15} />
-                <span>{meta.type === 'discrete' ? 'Cumulative (CMF)' : 'Cumulative (CDF)'}</span>
+                <span>Cumulative (CDF)</span>
               </button>
             </div>
           </div>
@@ -446,11 +543,35 @@ export const ExploreDistribution: React.FC = () => {
           <p className="plot-view-description" aria-live="polite">
             {plotType === 'cdf'
               ? meta.type === 'discrete'
-                ? 'The CMF shows the cumulative probability of an outcome at or below x. Each bar includes the probability mass from the smallest outcome through x.'
-                : 'The CDF shows the cumulative probability that a value is less than or equal to x. The curve rises from 0 toward 1 as x increases; the selected range is highlighted beneath the curve.'
+                ? <>
+                    <strong>How to read this chart:</strong> Each bar&apos;s height is the running total
+                    of probability at or below <i>x</i>, <i>F(x) = P(X ≤ x)</i>. As <i>x</i> increases,
+                    the bars step upward from 0 toward 1.{' '}
+                    <em>(In R: <code>p*</code> functions give these cumulative heights.)</em>
+                  </>
+                : <>
+                    <strong>How to read this chart:</strong> The curve&apos;s <strong>height</strong> at
+                    any point <i>x</i> gives the cumulative probability <i>F(x) = P(X ≤ x)</i>—not the
+                    area under the CDF curve. The shaded region simply highlights your selected range
+                    on the x-axis; read the actual probability off the <strong>y-axis height</strong>{' '}
+                    (or <i>F(b) − F(a)</i> for an interval).{' '}
+                    <em>(In R: <code>p*</code> gives these heights.)</em>
+                  </>
               : meta.type === 'discrete'
-                ? 'Each bar shows the probability of one possible outcome. If a range is selected, highlighted bars show the outcomes it includes.'
-                : 'The curve shows probability density, not probability at a single value. Probability over a range is the area beneath the curve; when a range is selected, that area is highlighted.'}
+                ? <>
+                    <strong>How to read this chart:</strong> Each bar&apos;s height equals the exact
+                    probability of that outcome, <i>P(X = x)</i>. Highlighted bars show the outcomes
+                    included in your selected range—add their heights together to get the total
+                    probability.{' '}
+                    <em>(In R: <code>d*</code> functions give these bar heights.)</em>
+                  </>
+                : <>
+                    <strong>How to read this chart:</strong> The curve shows <strong>density</strong>{' '}
+                    <i>f(x)</i>, not probability—single points have probability 0 (and density can even
+                    exceed 1). Probability is the <strong>shaded area</strong> under the curve over
+                    your selected range.{' '}
+                    <em>(In R: <code>d*</code> gives curve height; <code>p*</code> gives area.)</em>
+                  </>}
           </p>
 
           {/* Chart Component */}
@@ -471,6 +592,11 @@ export const ExploreDistribution: React.FC = () => {
             explanation={probResult.explanation}
             title={`Equivalent Base R Code (${meta.name})`}
           />
+          <p className="r-function-legend">
+            <strong>Tip:</strong> <code>p*</code> computes cumulative probabilities (
+            <i>P(X ≤ x)</i>), <code>d*</code> computes heights (PMF/PDF), <code>q*</code> finds
+            quantiles, and <code>r*</code> simulates random draws.
+          </p>
         </div>
 
         {/* Summary Statistics Card */}

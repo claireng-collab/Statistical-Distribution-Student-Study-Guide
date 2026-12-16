@@ -44,12 +44,13 @@ export const DistributionPlot: React.FC<DistributionPlotProps> = ({
     : type === 'discrete' ? 'PMF: P(X = x)' : 'PDF: f(x)';
 
   return (
-    <div style={{ width: '100%', height: 350, position: 'relative' }}>
-      <ResponsiveContainer width="100%" height="100%">
-        <ComposedChart
-          data={data}
-          margin={{ top: 15, right: 25, left: 0, bottom: 25 }}
-        >
+    <>
+      <div style={{ width: '100%', height: 350, position: 'relative' }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart
+            data={data}
+            margin={{ top: 15, right: 25, left: 0, bottom: 25 }}
+          >
           <defs>
             <linearGradient id="curveGradient" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.25} />
@@ -81,7 +82,7 @@ export const DistributionPlot: React.FC<DistributionPlotProps> = ({
 
           <YAxis
             tick={{ fontSize: 12, fill: '#64748b' }}
-            domain={[0, plotType === 'cdf' ? 1.05 : 'auto']}
+            domain={[0, 'auto']}
             tickFormatter={(val) => Number(val.toFixed(3)).toString()}
             label={{
               value: yLabel,
@@ -211,7 +212,7 @@ export const DistributionPlot: React.FC<DistributionPlotProps> = ({
                 fill: 'var(--accent-amber)',
                 fontSize: 12,
                 fontWeight: 700,
-                position: 'insideTop',
+                position: 'insideTopLeft',
                 offset: 8,
               }}
             />
@@ -225,7 +226,14 @@ export const DistributionPlot: React.FC<DistributionPlotProps> = ({
             </>
           )}
         </ComposedChart>
-      </ResponsiveContainer>
-    </div>
+        </ResponsiveContainer>
+      </div>
+      <p className="axis-scale-note">
+        <i>
+          Axes auto-scale to keep small probabilities visible. Watch the tick numbers to see actual
+          spread changes.
+        </i>
+      </p>
+    </>
   );
 };
