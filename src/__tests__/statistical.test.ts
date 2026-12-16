@@ -11,6 +11,13 @@ import { calculateProbability } from '../lib/probability';
 import { generatePlotData } from '../lib/plotting';
 import { validateParams } from '../lib/validation';
 import { DISTRIBUTION_CATALOG } from '../data/distributionCatalog';
+import {
+  createSeededRandom,
+  generateRunningMeanData,
+  generateSampleMeanDistribution,
+  getDefaultDistributionParams,
+  getMeanMatchedNegativeBinomialProbability,
+} from '../lib/comparisonSimulations';
 
 const ALL_DISTRIBUTIONS: DistributionId[] = [
   'bernoulli',
@@ -257,6 +264,45 @@ describe('Statistical Engine - 10 Distributions Coverage', () => {
       const poisVal = validateParams('poisson', { lambda: -1 });
       expect(poisVal.isValid).toBe(false);
       expect(poisVal.sanitized.lambda).toBeGreaterThan(0);
+    });
+  });
+
+  describe('Comparison simulations', () => {
+    it('creates a sample-mean histogram and normal overlay for every distribution', () => {
+      ALL_DISTRIBUTIONS.forEach((id) => {
+        const simulation = generateSampleMeanDistribution(
+          id,
+          4,
+          getDefaultDistributionParams(id),
+          100,
+          createSeededRandom(42),
+        );
+
+        expect(simulation.bins).toHaveLength(37);
+        expect(simulation.bins.every((bin) => (
+          Number.isFinite(bin.empiricalDensity) && Number.isFinite(bin.normalDensity)
+        ))).toBe(true);
+        expect(simulation.mean).toBeGreaterThanOrEqual(0);
+      });
+    });
+
+    it('generates repeatable running averages from a seeded simulation', () => {
+      const params = getDefaultDistributionParams('exponential');
+      const firstRun = generateRunningMeanData('exponential', 20, params, createSeededRandom(7));
+      const secondRun = generateRunningMeanData('exponential', 20, params, createSeededRandom(7));
+
+      expect(firstRun).toEqual(secondRun);
+      expect(firstRun).toHaveLength(20);
+      expect(firstRun[0].observations).toBe(1);
+      expect(firstRun[19].observations).toBe(20);
+    });
+
+    it('chooses a negative-binomial probability that preserves the Poisson mean', () => {
+      const poissonMean = 6;
+      const size = 4;
+      const probability = getMeanMatchedNegativeBinomialProbability(poissonMean, size);
+
+      expect((size * (1 - probability)) / probability).toBeCloseTo(poissonMean);
     });
   });
 });

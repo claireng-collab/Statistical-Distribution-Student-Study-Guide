@@ -158,13 +158,13 @@ Page structure and behavior:
 - Each concept section includes a short explanation, an appropriate chart, and interactive controls. Use consistent labels, colors, and axes where they aid comparison.
 - Show PDF/PMF comparisons only. Do not include a CDF/CMF toggle on this page.
 - Present the concepts in this order:
-  1. Binomial versus Poisson
-  2. Central Limit Theorem (CLT)
-  3. Law of Large Numbers (LLN)
+  1. Central Limit Theorem (CLT)
+  2. Law of Large Numbers (LLN)
+  3. The effect of standard deviation on a Normal distribution
   4. The sum of two Normal distributions
-  5. The effect of standard deviation on a Normal distribution
-  6. Exponential versus Gamma
-  7. Poisson versus Negative Binomial
+  5. Binomial versus Poisson
+  6. Poisson versus Negative Binomial
+  7. Exponential versus Gamma
 
 Concept-specific interactions:
 - **Binomial versus Poisson:** Let students adjust the Binomial sample size \(n\) and success probability \(p\). Link the Poisson rate to \(\lambda = n p\) so it remains the matching approximation.

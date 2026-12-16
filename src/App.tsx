@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Navbar, ActiveTab } from './components/Navbar';
 import { ExploreDistribution } from './components/ExploreDistribution';
-import { CompareCurves } from './components/CompareCurves';
+import { CompareDistributions } from './components/CompareDistributions';
 import { Flashcards } from './components/Flashcards';
 import { Home } from './components/Home';
 
@@ -15,7 +15,7 @@ export const App: React.FC = () => {
       <main className="main-content">
         {activeTab === 'home' && <Home onNavigate={setActiveTab} />}
         {activeTab === 'explore' && <ExploreDistribution />}
-        {activeTab === 'compare' && <CompareCurves />}
+        {activeTab === 'compare' && <CompareDistributions />}
         {activeTab === 'flashcards' && <Flashcards />}
       </main>
 
