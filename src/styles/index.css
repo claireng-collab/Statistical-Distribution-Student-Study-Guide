@@ -699,6 +699,19 @@ input, select {
   line-height: 1.6;
 }
 
+.comparison-section-subtitle {
+  max-width: 900px;
+  margin-bottom: 0.4rem;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.comparison-section-formula {
+  margin-top: 0.5rem;
+}
+
 .comparison-section-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.8fr);
@@ -729,6 +742,11 @@ input, select {
 }
 
 .comparison-chart {
+  width: 100%;
+  min-width: 0;
+}
+
+.comparison-chart-plot {
   width: 100%;
   height: 300px;
   min-width: 0;
@@ -825,6 +843,11 @@ input, select {
   color: var(--primary-hover);
   font-family: var(--font-mono);
   font-size: 0.8rem;
+}
+
+.comparison-derived-value strong.comparison-derived-inline {
+  display: inline;
+  margin-top: 0;
 }
 
 .comparison-prompt {
@@ -926,7 +949,7 @@ input, select {
     padding: 1rem;
   }
 
-  .comparison-chart {
+  .comparison-chart-plot {
     height: 270px;
   }
 }
