@@ -164,10 +164,17 @@ input, select {
   height: 2.25rem;
   background: linear-gradient(135deg, #2563eb, #7c3aed);
   border-radius: var(--radius-md);
+  border: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
+}
+
+.brand-icon:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .brand-title {

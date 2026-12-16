@@ -22,9 +22,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
       <div className="header-content">
         {/* Brand and Course Info */}
         <div className="brand-section">
-          <div className="brand-icon">
+          <button
+            aria-label="Go to homepage"
+            className="brand-icon"
+            onClick={() => navigateTo('home')}
+            type="button"
+          >
             <BarChart size={20} strokeWidth={2.5} />
-          </div>
+          </button>
           <div>
             <div className="brand-title">Statistical Distributions Study App</div>
             <div className="brand-subtitle">BIOSTAT 615 · Statistical Programming</div>
