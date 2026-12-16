@@ -13,10 +13,18 @@ export const App: React.FC = () => {
       <Navbar activeTab={activeTab} onTabChange={setActiveTab} />
 
       <main className="main-content">
-        {activeTab === 'home' && <Home onNavigate={setActiveTab} />}
-        {activeTab === 'explore' && <ExploreDistribution />}
-        {activeTab === 'compare' && <CompareDistributions />}
-        {activeTab === 'flashcards' && <Flashcards />}
+        <div style={{ display: activeTab === 'home' ? 'block' : 'none' }}>
+          <Home onNavigate={setActiveTab} />
+        </div>
+        <div style={{ display: activeTab === 'explore' ? 'block' : 'none' }}>
+          <ExploreDistribution />
+        </div>
+        <div style={{ display: activeTab === 'compare' ? 'block' : 'none' }}>
+          <CompareDistributions />
+        </div>
+        <div style={{ display: activeTab === 'flashcards' ? 'block' : 'none' }}>
+          <Flashcards />
+        </div>
       </main>
 
       <footer className="app-footer">
