@@ -85,7 +85,7 @@ input, select {
 }
 
 .header-content {
-  max-width: 1400px;
+  max-width: none;
   margin: 0 auto;
   padding: 0.85rem 1.5rem;
   display: flex;
@@ -222,7 +222,7 @@ input, select {
 /* Main Content Area */
 .main-content {
   flex: 1;
-  max-width: 1400px;
+  max-width: none;
   width: 100%;
   margin: 0 auto;
   padding: 1.5rem;
@@ -258,6 +258,22 @@ input, select {
   color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.7;
+}
+
+.home-explanation h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.home-explanation ol {
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.home-explanation li + li {
+  margin-top: 0.5rem;
 }
 
 .home-accent-discrete {
@@ -1004,7 +1020,7 @@ input, select {
 }
 
 .footer-content {
-  max-width: 1400px;
+  max-width: none;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;

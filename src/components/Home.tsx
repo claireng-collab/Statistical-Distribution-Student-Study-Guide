@@ -9,25 +9,41 @@ interface HomeProps {
 const sections: {
   id: ActiveTab;
   title: string;
-  description: string;
+  description: React.ReactNode;
   Icon: typeof Compass;
 }[] = [
   {
     id: 'explore',
     title: 'Explore Distributions',
-    description: 'Adjust parameters, explore probabilities, and connect plots to R.',
+    description: (
+      <>
+        <strong>Step 1 — Build intuition:</strong> Learn the distributions and see how changing
+        parameters reshapes each curve, calculate tail probabilities, and map concepts directly to
+        R functions.
+      </>
+    ),
     Icon: Compass,
   },
   {
     id: 'compare',
     title: 'Compare Distributions',
-    description: 'See how important distributions and statistical ideas are related.',
+    description: (
+      <>
+        <strong>Step 2 — Connect the dots:</strong> Visualize core limit theorems, explore key
+        distribution properties, and see when related distributions approximate one another.
+      </>
+    ),
     Icon: GitCompare,
   },
   {
     id: 'flashcards',
     title: 'Concept Flashcards',
-    description: 'Practice choosing a distribution for a real-world scenario.',
+    description: (
+      <>
+        <strong>Step 3 — Test yourself:</strong> Read a biostatistics or real-world scenario and
+        diagnose which distribution models the data-generating process.
+      </>
+    ),
     Icon: GraduationCap,
   },
 ];
@@ -35,17 +51,32 @@ const sections: {
 export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
   return (
     <div className="home-grid">
-      <section className="card home-explanation" aria-labelledby="probability-distribution-title">
-        <h2 id="probability-distribution-title">What is a probability distribution?</h2>
+      <section className="card home-explanation" aria-labelledby="study-probability-title">
+        <h2 id="study-probability-title">Studying Probability Distributions</h2>
         <p>
-          A probability distribution describes the possible values of a random variable and how
-          likely they are. It helps us understand what outcomes to expect and how likely different
-          results are. <strong className="home-accent-discrete">Discrete distributions</strong>{' '}
-          describe countable outcomes, such as patient counts, while{' '}
-          <strong className="home-accent-continuous">continuous distributions</strong> describe
-          measurements, such as waiting times; for continuous outcomes, probabilities refer to
-          ranges rather than exact values.
+          A probability distribution maps out all possible outcomes of a random variable and how
+          likely each one is. In statistical programming, choosing the right distribution starts
+          with asking what kind of data you have: <strong className="home-accent-discrete">Discrete
+          distributions</strong> model countable events (like patient visits or defective items),
+          while <strong className="home-accent-continuous">continuous distributions</strong> model
+          measurements on a scale (like wait times or blood pressure), where probabilities are
+          measured as areas over ranges rather than exact points.
         </p>
+        <h3>Recommended Study Workflow:</h3>
+        <ol>
+          <li>
+            <strong>Start with Explore</strong> to learn more about different distributions.
+            Discover how their parameters reshape individual curves and translate into R code.
+          </li>
+          <li>
+            <strong>Move to Compare</strong> to see how limit theorems and parameter changes
+            connect one distribution to another.
+          </li>
+          <li>
+            <strong>Finish with Flashcards</strong> to practice identifying which distribution fits
+            a real-world problem from scratch.
+          </li>
+        </ol>
       </section>
 
       <section className="home-section-links" aria-label="Study sections">
