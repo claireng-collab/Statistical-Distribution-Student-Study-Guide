@@ -505,26 +505,26 @@ export const CompareDistributions: React.FC = () => {
 
   return (
     <div className="comparison-page">
-      <header className="comparison-overview card">
-        <span className="comparison-eyebrow">LEARN THROUGH COMPARISON</span>
-        <h1>Compare Distributions</h1>
-        <p>
-          Probability distributions aren&apos;t isolated formulas—they are governed by core{' '}
-          <strong>limit theorems</strong>, <strong>algebraic properties</strong>, and{' '}
-          <strong>parameter relationships</strong>. Scroll through the interactive experiments below
-          to see how key statistical laws emerge in practice and when one distribution can approximate
-          another.
-        </p>
-        <p className="comparison-overview-note">
-          <strong>How to study this page:</strong> The first few cards visualize fundamental theorems
-          and properties (like the CLT, Law of Large Numbers, and changing variance), while the later
-          cards compare related distributions side-by-side. Before dragging a slider,{' '}
-          <strong>predict</strong> how the curve will behave, then check the yellow takeaway bar to
-          verify your intuition.
-        </p>
-      </header>
-
       <div className="comparison-layout">
+        <header className="comparison-overview card">
+          <span className="comparison-eyebrow">LEARN THROUGH COMPARISON</span>
+          <h1>Compare Distributions</h1>
+          <p>
+            Probability distributions aren&apos;t isolated formulas—they are governed by core{' '}
+            <strong>limit theorems</strong>, <strong>algebraic properties</strong>, and{' '}
+            <strong>parameter relationships</strong>. Scroll through the interactive experiments below
+            to see how key statistical laws emerge in practice and when one distribution can approximate
+            another.
+          </p>
+          <p className="comparison-overview-note">
+            <strong>How to study this page:</strong> The first few cards visualize fundamental theorems
+            and properties (like the CLT, Law of Large Numbers, and changing variance), while the later
+            cards compare related distributions side-by-side. Before dragging a slider,{' '}
+            <strong>predict</strong> how the curve will behave, then check the yellow takeaway bar to
+            verify your intuition.
+          </p>
+        </header>
+
         <aside className="comparison-toc card">
           <h2>On this page</h2>
           <nav aria-label="Comparison concepts">

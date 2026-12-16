@@ -603,14 +603,23 @@ input, select {
 
 .comparison-layout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 250px;
+  grid-template-areas:
+    "overview toc"
+    "sections toc";
   align-items: start;
   gap: 1.25rem;
 }
 
+.comparison-overview {
+  grid-area: overview;
+}
+
 .comparison-toc {
+  grid-area: toc;
   position: sticky;
   top: 5.5rem;
+  align-self: start;
   padding: 1rem 0.8rem;
 }
 
@@ -653,6 +662,7 @@ input, select {
 }
 
 .comparison-sections {
+  grid-area: sections;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -916,7 +926,7 @@ input, select {
 
 @media (max-width: 960px) {
   .comparison-layout {
-    grid-template-columns: 190px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 210px;
   }
 
   .comparison-section-grid {
@@ -926,7 +936,11 @@ input, select {
 
 @media (max-width: 760px) {
   .comparison-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "overview"
+      "toc"
+      "sections";
   }
 
   .comparison-toc {
