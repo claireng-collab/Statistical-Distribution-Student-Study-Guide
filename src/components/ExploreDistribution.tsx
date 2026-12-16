@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { DISTRIBUTION_CATALOG } from '../data/distributionCatalog';
-import { DistributionId, computeQuantile } from '../lib/distributions';
+import { DistributionId, computeQuantile, remapBoundsToDomain } from '../lib/distributions';
 import { CalcMode } from '../types/distribution';
 import { generatePlotData } from '../lib/plotting';
 import { calculateProbability } from '../lib/probability';
@@ -75,7 +75,16 @@ export const ExploreDistribution: React.FC = () => {
   const handleParamChange = (paramId: string, value: number) => {
     const updated = { ...params, [paramId]: value };
     const validated = validateParams(selectedDistId, updated);
+    const nextDomain = getDomainBounds(selectedDistId, validated.sanitized);
+    const nextBounds = remapBoundsToDomain(
+      { lower: lowerBound, upper: upperBound },
+      domain,
+      nextDomain,
+      meta.type === 'discrete'
+    );
     setParams(validated.sanitized);
+    setLowerBound(nextBounds.lower);
+    setUpperBound(nextBounds.upper);
   };
 
   // Compute theoretical stats

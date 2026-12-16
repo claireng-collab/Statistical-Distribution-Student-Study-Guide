@@ -17,6 +17,35 @@ export interface ParamValues {
   [key: string]: number;
 }
 
+export interface DistributionDomain {
+  min: number;
+  max: number;
+}
+
+export function remapBoundsToDomain(
+  bounds: { lower: number; upper: number },
+  previousDomain: DistributionDomain,
+  nextDomain: DistributionDomain,
+  isDiscrete: boolean
+): { lower: number; upper: number } {
+  const previousRange = previousDomain.max - previousDomain.min;
+  const nextRange = nextDomain.max - nextDomain.min;
+
+  const remap = (value: number) => {
+    const position = previousRange > 0
+      ? Math.max(0, Math.min(1, (value - previousDomain.min) / previousRange))
+      : 0.5;
+    const mapped = nextDomain.min + position * nextRange;
+    const adjusted = isDiscrete ? Math.round(mapped) : Number(mapped.toFixed(6));
+    return Math.max(nextDomain.min, Math.min(nextDomain.max, adjusted));
+  };
+
+  return {
+    lower: remap(bounds.lower),
+    upper: remap(bounds.upper),
+  };
+}
+
 /**
  * PDF / PMF computation for all 10 distributions
  */

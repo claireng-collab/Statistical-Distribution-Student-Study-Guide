@@ -5,6 +5,7 @@ import {
   computeCdf,
   computeQuantile,
   computeDistributionStats,
+  remapBoundsToDomain,
   DistributionId,
 } from '../lib/distributions';
 import { calculateProbability } from '../lib/probability';
@@ -33,6 +34,30 @@ const ALL_DISTRIBUTIONS: DistributionId[] = [
 ];
 
 describe('Statistical Engine - 10 Distributions Coverage', () => {
+  it('keeps probability bounds centered on a shifted normal mean', () => {
+    const bounds = remapBoundsToDomain(
+      { lower: -1.1, upper: 1.1 },
+      { min: -3.8, max: 3.8 },
+      { min: 6.2, max: 13.8 },
+      false
+    );
+
+    expect(bounds.lower).toBeGreaterThanOrEqual(6.2);
+    expect(bounds.upper).toBeLessThanOrEqual(13.8);
+    expect((bounds.lower + bounds.upper) / 2).toBe(10);
+  });
+
+  it('keeps remapped discrete probability bounds on integer outcomes', () => {
+    const bounds = remapBoundsToDomain(
+      { lower: 3, upper: 7 },
+      { min: 0, max: 10 },
+      { min: 0, max: 20 },
+      true
+    );
+
+    expect(bounds).toEqual({ lower: 6, upper: 14 });
+  });
+
   it('shades the full lower tail in left-tail mode', () => {
     const data = generatePlotData({
       id: 'poisson',
