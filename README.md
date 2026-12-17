@@ -5,7 +5,7 @@
 
 ---
 
-*Live App URL*: `https://statistical-distribution-student-st.vercel.app/`
+[Live App](https://statistical-distribution-student-st.vercel.app/)
 
 ## Overview
 
