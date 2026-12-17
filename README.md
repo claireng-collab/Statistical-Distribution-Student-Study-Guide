@@ -1,40 +1,43 @@
 # Statistical Distributions Study App
 
-> **BIOSTAT 615 Final Project — Track A (Interactive Web Application)**  
-> An educational, self-guided study tool for mastering probability distributions, parameter intuition, probability calculations, and corresponding R syntax.
+> **BIOSTAT 615 Final Project — Interactive Web Application**  
+> An educational, self-guided study tool for learning probability distributions, exploring the effects of changing parameters while observing corresponding R syntax, and comparing the probability distributions to one another.
 
 ---
 
+*Live App URL*: `[https://<your-project-name>.vercel.app](https://statistical-distribution-student-st.vercel.app/)`
+
 ## Overview
 
-The **Statistical Distributions Study App** is an interactive web application built with **React**, **Vite**, **TypeScript**, and **Recharts**. It is designed for undergraduate and graduate statistics students to explore data-generating processes visually and quantitatively.
+The **Statistical Distributions Study App** is an interactive web application built with **React**, **Vite**, **TypeScript**, and **Recharts**. It is designed for undergraduate and graduate statistics students to explore a variety of probability distributions and learn through visualizations and simulations. 
 
 Rather than presenting static formula sheets, the application emphasizes:
 1. **Parameter Interpretation**: Dynamically observe how changing parameters affects center, spread, skewness, and tail behavior.
 2. **Probability Reasoning**: Drag bounds or select tails to see exact regions shaded under the curve with real-time numeric calculations.
 3. **Course-Facing R Code Callouts**: Every visual computation generates reactive base R code (e.g., `dnorm()`, `pnorm()`, `qnorm()`, `dbinom()`, `ppois()`, `dnbinom()`) with line-by-line syntax explanations.
-4. **Distribution Comparisons**: Overlay multiple distributions on shared axes to explore phenomena such as Poisson vs. Negative Binomial overdispersion, Exponential vs. Gamma arrival waiting times, and Binomial-Poisson limits.
-5. **Applied Scenario Flashcards**: Test conceptual model selection through applied scenarios and generate realistic R simulation inputs (e.g., `rpois()`, `rbinom()`).
+4. **Probability Theorems**: The app explores several key probability principles through descriptions, mathematical formulas, and graphical visualizations.
+5. **Distribution Comparisons**: Overlay different distributions on shared axes to explore phenomena such as Poisson vs. Negative Binomial overdispersion, Exponential vs. Gamma arrival waiting times, and Binomial-Poisson limits.
+6. **Applied Scenario Flashcards**: Test conceptual model selection through applied scenarios and generate realistic R simulation inputs (e.g., `rpois()`, `rbinom()`).
 
 ---
 
 ## Covered Distributions (10 Total)
 
-The application provides complete implementations for all 10 required distributions:
+The application provides complete implementations for the following 10 distributions:
 
 ### Continuous Distributions
-- **Normal (Gaussian)**: Location $\mu$, scale $\sigma > 0$, symmetric empirical rule.
-- **Exponential**: Rate $\lambda > 0$, memoryless continuous waiting time.
-- **Uniform (Continuous)**: Bounded interval $[a, b]$, maximum entropy flat density.
-- **Gamma**: Shape $\alpha > 0$, rate $\beta > 0$, wait time for $\alpha$ Poisson arrivals.
+- **Normal (Gaussian)**: Location $\mu$, scale $\sigma > 0$
+- **Exponential**: Rate $\lambda > 0$
+- **Uniform (Continuous)**: Bounded interval $[a, b]$
+- **Gamma**: Shape $\alpha > 0$, rate $\beta > 0$
 
 ### Discrete Distributions
-- **Bernoulli**: Single trial binary success probability $p \in [0, 1]$.
-- **Binomial**: Number of successes in $n$ independent Bernoulli trials.
-- **Poisson**: Event counts in fixed intervals at rate $\lambda > 0$ (equidispersion).
-- **Negative Binomial**: Number of failures before $r$ successes (overdispersion modeling).
-- **Geometric**: Number of failures before the 1st success (discrete memoryless).
-- **Uniform (Discrete)**: Equiprobable discrete integers $a \le k \le b$ (e.g., fair dice).
+- **Bernoulli**: Single trial binary success probability $p \in [0, 1]$
+- **Binomial**: Number of successes in $n$ independent Bernoulli trials
+- **Poisson**: Event counts in fixed intervals at rate $\lambda > 0$
+- **Negative Binomial**: Number of failures before $r$ successes 
+- **Geometric**: Number of failures before the 1st success
+- **Uniform (Discrete)**: Equally likely discrete integers $a \le k \le b$ 
 
 ---
 
@@ -45,19 +48,20 @@ The application provides complete implementations for all 10 required distributi
 - **Dynamic Probability Shading**:
   - Interval Probability: $P(a \le X \le b)$ with shaded region.
   - Left Tail: $P(X \le b)$ (CDF mode).
-  - Right Tail: $P(X \ge a)$ (Survival probability).
+  - Right Tail: $P(X \ge a)$ 
   - Quantile / Percentile: Finds $x_p$ such that $P(X \le x_p) = p$ with reference lines.
 - **Toggle Density vs. Cumulative**: Switch between PDF/PMF and CDF views.
 - **Reactive Base R Code Box**: Syntax-highlighted R snippet updating in real time, with a one-click copy button and pedagogical explanation.
 
-### 2. Compare Curves Tab
+### 2. Compare Distributions Tab
 - **Preconfigured Pedagogical Scenarios**:
+  - *Central Limit Theorem*: Showing how sample averages from skewed populations converge to a Normal curve as $n$ grows.
+  - *Law of Large Numbers*: Tracking how a running sample average stabilizes around the true population mean as observations accumulate.
+  - *Normal Spread & Precision*: Visualizing how changing $\sigma$ alters curve width while preserving area $= 1$.
+  - *Sum of Two Normal Distributions*:  Demonstrating closure under addition—means add ($\mu_1 + \mu_2$) and variances add ($\sigma_1^2 + \sigma_2^2$).
+  - *Binomial vs. Poisson*: Demonstration of the Law of Rare Events.
   - *Poisson vs. Negative Binomial*: Illustrating overdispersion ($\text{Var} > \text{Mean}$) under matching means.
   - *Exponential vs. Gamma*: Comparing 1 arrival vs. $\alpha$ arrivals.
-  - *Normal Spread & Precision*: Visualizing how changing $\sigma$ alters curve width while preserving area $= 1$.
-  - *Binomial vs. Poisson*: Demonstration of the Law of Rare Events.
-- **Overlay Plots**: Color-coded curves on a common horizontal axis.
-- **Dynamic Parameter Tweaking**: Adjust parameters per curve to observe divergence.
 
 ### 3. Concept Flashcards Tab
 - **Scenario-Based Questions**: Multiple-choice prompts describing real-world experiments, clinical trials, and engineering situations.
@@ -135,6 +139,4 @@ This application is configured for zero-configuration deployment to **Vercel**:
 5. Build Command: `npm run build`
 6. Output Directory: `dist`
 7. Click **Deploy**. Vercel will provide your live public URL.
-
-*Live App URL*: `https://<your-project-name>.vercel.app` *(add URL after Vercel deployment)*
 
