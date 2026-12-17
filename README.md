@@ -72,6 +72,26 @@ The application provides complete implementations for the following 10 distribut
 
 ---
 
+## Statistical Method References
+
+The app implements the standard probability mass/density functions, cumulative distribution functions, quantile functions, means, variances, and supports for the distributions listed above. Statistical definitions and formulas are consistent with:
+
+- Braun, T. 2026. *BIOSTAT 601: Probability and Inference I* [Course lecture slides]. University of Michigan.
+- [The NIST/SEMATECH Engineering Statistics Handbook: Probability Distributions](https://www.itl.nist.gov/div898/handbook/eda/section3/eda363.htm)
+- [R Documentation: Probability Distributions](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html)
+- [jStat API Documentation](https://jstat.github.io/)
+
+The BIOSTAT 601 course slides serve as reference material for the probability concepts and formulas presented in the app. The interactive software behavior is implemented in this repository; R expressions are reference code for use in R and are not executed by the deployed React app.
+
+---
+
+## Correctness and Verification
+
+- The Vitest suite verifies PDF/PMF, CDF, quantile, interval probability, parameter validation, and summary-statistic behavior across the supported distributions.
+- Run `npm test` to execute the suite locally. The current suite contains 26 passing tests.
+- Run `npm run build` to verify strict TypeScript checking and create the production Vite build.
+- Before submission, test the deployed app in a private browser window to confirm that the app loads and the interactive features work.
+
 ## Technology Stack
 
 - **Framework**: React 18
@@ -94,8 +114,8 @@ The application provides complete implementations for the following 10 distribut
 ### Installation
 ```bash
 # Clone the repository
-git clone <your-repository-url>
-cd "615 project"
+git clone https://github.com/claireng-collab/Statistical-Distribution-Student-Study-Guide.git
+cd Statistical-Distribution-Student-Study-Guide
 
 # Install dependencies
 npm install
@@ -111,7 +131,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser to view the 
 ```bash
 npm test
 ```
-Runs 17 unit tests verifying PDF, CDF, quantiles, interval bounds, parameter validation, and summary statistics across all 10 distributions.
+Runs 26 unit tests verifying PDF/PMF, CDF, quantiles, interval bounds, parameter validation, and summary statistics across all 10 distributions.
 
 ### Production Build
 ```bash
@@ -121,22 +141,24 @@ Typechecks via `tsc` and creates an optimized static build in the `dist/` direct
 
 ---
 
-## Deployment Instructions (Vercel)
+## Credits and Licensing
 
-This application is configured for zero-configuration deployment to **Vercel**:
+- The application code in this repository was created for the BIOSTAT 615 final project.
+- Statistical calculations use jStat as a supporting numerical/statistical library.
+- UI icons are provided by Lucide React, charts are rendered with Recharts, and mathematical formulas are displayed with KaTeX.
+- This project is licensed under the [MIT License](LICENSE.md). Third-party dependencies retain their own licenses and copyright notices.
 
-1. Push your repository to **GitHub**:
-   ```bash
-   git add .
-   git commit -m "feat: complete MVP for checkpoint"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<repo-name>.git
-   git push -u origin main
-   ```
-2. Log in to [Vercel](https://vercel.com).
-3. Click **Add New Project** and import your GitHub repository.
-4. Framework Preset: **Vite** (auto-detected).
-5. Build Command: `npm run build`
-6. Output Directory: `dist`
-7. Click **Deploy**. Vercel will provide your live public URL.
+---
+
+## Deployment
+
+The live application is deployed on **Vercel** at:
+
+https://statistical-distribution-student-st.vercel.app/
+
+The project uses Vite's standard deployment settings:
+
+- Framework: **Vite**
+- Build command: `npm run build`
+- Output directory: `dist`
 
