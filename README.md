@@ -77,7 +77,6 @@ The application provides complete implementations for the following 10 distribut
 The app implements the standard probability mass/density functions, cumulative distribution functions, quantile functions, means, variances, and supports for the distributions listed above. Statistical definitions and formulas are consistent with:
 
 - Braun, T. 2026. *BIOSTAT 601: Probability and Inference I* [Course lecture slides]. University of Michigan.
-- [The NIST/SEMATECH Engineering Statistics Handbook: Probability Distributions](https://www.itl.nist.gov/div898/handbook/eda/section3/eda363.htm)
 - [R Documentation: Probability Distributions](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Distributions.html)
 - [jStat API Documentation](https://jstat.github.io/)
 
