@@ -5,7 +5,7 @@
 
 ---
 
-[Live App](https://statistical-distribution-student-st.vercel.app/)
+[Click Here to Access the App](https://statistical-distribution-student-st.vercel.app/)
 
 ## Overview
 
