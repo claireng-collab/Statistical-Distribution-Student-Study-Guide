@@ -5,7 +5,7 @@
 
 ---
 
-*Live App URL*: `[https://<your-project-name>.vercel.app](https://statistical-distribution-student-st.vercel.app/)`
+*Live App URL*: `https://statistical-distribution-student-st.vercel.app/`
 
 ## Overview
 
